@@ -23,7 +23,7 @@ class ChromaVectorStore:
     def __init__(
         self,
         collection_name: str = "nexus_sphere_knowledge",
-        persist_directory: str = "./chroma_db",
+        persist_directory: str = "./chroma_data",
         embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     ):
         """Initialize ChromaDB vector store"""
@@ -294,7 +294,7 @@ class HybridSearchEngine:
 def create_vector_store(
     store_type: str = "chroma",
     collection_name: str = "nexus_sphere_knowledge",
-    persist_directory: str = "./chroma_db"
+    persist_directory: str = "./chroma_data"
 ):
     """Factory function to create vector store"""
     if store_type.lower() == "chroma":

@@ -21,7 +21,7 @@ class MultiQueryRetriever:
     def __init__(self, vector_store):
         self.vector_store = vector_store
         self.llm = GoogleGenerativeAI(
-            model="gemini-2.5-flash",
+            model=os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
             google_api_key=os.getenv('GEMINI_API_KEY'),
             temperature=0.7
         )
@@ -112,7 +112,7 @@ class ContextualCompressionRetriever:
     def __init__(self, vector_store):
         self.vector_store = vector_store
         self.llm = GoogleGenerativeAI(
-            model="gemini-2.0-flash-exp",
+            model=os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
             google_api_key=os.getenv('GEMINI_API_KEY'),
             temperature=0.1
         )
@@ -201,7 +201,7 @@ class ReRankingRetriever:
             if gemini_key:
                 from langchain_google_genai import GoogleGenerativeAI
                 self.llm = GoogleGenerativeAI(
-                    model="gemini-2.0-flash-exp",
+                    model=os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
                     google_api_key=gemini_key,
                     temperature=0
                 )

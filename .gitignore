@@ -4,3 +4,7 @@ data/
 rag_system/__pycache__
 rag_system/.env
 chroma_db/
+
+.venv/
+chroma_data/
+faiss_data/

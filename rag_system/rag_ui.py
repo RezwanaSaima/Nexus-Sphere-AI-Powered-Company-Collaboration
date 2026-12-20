@@ -29,14 +29,14 @@ def show_advanced_rag_system():
                     db=st.session_state.db,
                     collection_name="nexus_sphere_knowledge",
                     vector_store_type=vector_store_type,  # "chroma" or "faiss"
-                    persist_directory=f"./{vector_store_type}_db"
+                    persist_directory=f"./{vector_store_type}_data"
                 )
                 st.success(f"✅ RAG System initialized with {vector_store_type.upper()}!")
-                st.info(f"📁 Data stored in: `./{vector_store_type}_db/`")
+                st.info(f"📁 Data stored in: `./{vector_store_type}_data/`")
                 
             except Exception as e:
                 st.error(f"❌ Failed to initialize RAG system: {e}")
-                st.info("Make sure Qdrant is running: `docker run -p 6333:6333 qdrant/qdrant`")
+                st.info("Check the terminal log for details.")
                 return
     
     rag = st.session_state.advanced_rag

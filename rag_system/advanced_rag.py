@@ -56,7 +56,7 @@
 #         db: 'UnifiedDatabase',
 #         collection_name: str = "nexus_sphere_knowledge",
 #         vector_store_type: str = "chroma",  # "chroma" or "faiss"
-#         persist_directory: str = "./chroma_db"
+#         persist_directory: str = "./chroma_data"
 #     ):
 #         """
 #         Initialize Advanced RAG System
@@ -882,7 +882,7 @@ class AdvancedRAGSystem:
         db: 'UnifiedDatabase',
         collection_name: str = "nexus_sphere_knowledge",
         vector_store_type: str = "chroma",  # "chroma" or "faiss"
-        persist_directory: str = "./chroma_db"
+        persist_directory: str = "./chroma_data"
     ):
         """
         Initialize Advanced RAG System
@@ -941,13 +941,13 @@ class AdvancedRAGSystem:
         self.reranking_retriever = ReRankingRetriever(self.vector_store)
         
         # Initialize LLM with hardcoded key (fallback to env var)
-        gemini_key = HARDCODED_GEMINI_API_KEY if HARDCODED_GEMINI_API_KEY != "your_gemini_api_key_here" else (os.getenv('GEMINI_API_KEY') or os.getenv('GOOGLE_API_KEY'))
+        gemini_key = HARDCODED_GEMINI_API_KEY or os.getenv('GEMINI_API_KEY') or os.getenv('GOOGLE_API_KEY')
         
         if gemini_key:
             try:
                 from langchain_google_genai import GoogleGenerativeAI
                 self.llm = GoogleGenerativeAI(
-                    model="gemini-2.0-flash-exp",
+                    model=os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
                     google_api_key=gemini_key,
                     temperature=0.2
                 )

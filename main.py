@@ -20,6 +20,7 @@ from typing import List, Dict, Any, Optional, Tuple
 from dataclasses import dataclass, field, asdict
 from enum import Enum
 from dotenv import load_dotenv
+load_dotenv()
 import yfinance as yf
 import logging
 logging.basicConfig(
@@ -1233,12 +1234,10 @@ class FinancialAnalyticsAI:
             try:
                 import google.generativeai as genai
                 from langchain_google_genai import GoogleGenerativeAI
-                from langchain.chains import LLMChain
-                from langchain.prompts import PromptTemplate
                 from langchain.memory import ConversationBufferMemory
                 
                 genai.configure(api_key=self.gemini_api_key)
-                self.llm = GoogleGenerativeAI(model="gemini-2.0-flash-exp", google_api_key=self.gemini_api_key)
+                self.llm = GoogleGenerativeAI(model=os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'), google_api_key=self.gemini_api_key)
                 self.memory = ConversationBufferMemory()
                 self.setup_chains()
                 self.available = True
@@ -1252,6 +1251,8 @@ class FinancialAnalyticsAI:
     
     def setup_chains(self):
         """Setup LangChain analysis chains"""
+        from langchain.chains import LLMChain
+        from langchain.prompts import PromptTemplate
         
         # Portfolio Analysis Chain
         portfolio_template = """
@@ -3011,7 +3012,9 @@ class AutoGenPartnershipSystem:
         try:
             # Configure OpenAI client with proper model
             model_client = OpenAIChatCompletionClient(
-                model="gemini-2.5-flash",  # or your preferred Gemini model
+                model=os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+                model_info={"vision": False, "function_calling": True, "json_output": True,
+                            "family": "unknown", "structured_output": True},
                 api_key=api_key,
                 base_url="https://generativelanguage.googleapis.com/v1beta/openai/",  # Gemini OpenAI-compatible endpoint
                 temperature=0.7,
@@ -3180,7 +3183,7 @@ Provide analysis in this format:
                 return self.generate_fallback_analysis(company1, company2, context)
             
             genai.configure(api_key=api_key)
-            model = genai.GenerativeModel('gemini-2.0-flash-exp')
+            model = genai.GenerativeModel(os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'))
             response = model.generate_content(prompt)
             
             text = response.text
@@ -3371,7 +3374,7 @@ class SustainabilityAgent:
         
         if self.available:
             try:
-                self.model = genai.GenerativeModel('gemini-2.5-flash')
+                self.model = genai.GenerativeModel(os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'))
             except Exception as e:
                 logger.error(f"Failed to initialize Gemini model: {e}")
                 self.available = False
@@ -6949,8 +6952,7 @@ def show_rag_status_banner():
         
         The Advanced RAG system requires additional dependencies. To enable:
 ```bash
-        pip install -r requirements_rag.txt
-        docker run -p 6333:6333 qdrant/qdrant
+        pip install -r requirements.txt
 ```
         
         Then restart the application.

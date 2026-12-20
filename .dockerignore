@@ -1,0 +1,9 @@
+.git
+.venv
+venv
+.env
+**/.env
+**/__pycache__
+chroma_db
+chroma_data
+faiss_data
