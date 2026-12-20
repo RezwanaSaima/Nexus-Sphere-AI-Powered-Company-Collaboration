@@ -6512,4 +6512,4 @@ def show_rag_status_banner():
         Then restart the application.
         """)
 if __name__ == "__main__":
-    main()
+    main()
