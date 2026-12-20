@@ -2,7 +2,7 @@
 
 A Multi Agent for evaluating and managing partnerships between companies.
 
-**Live demo:** https://srv2184567.hstgr.cloud
+**Link:** https://srv2184567.hstgr.cloud
 
 ## Features
 
