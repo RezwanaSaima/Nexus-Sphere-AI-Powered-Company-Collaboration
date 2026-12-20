@@ -1,6 +1,6 @@
 # Nexus Sphere: AI-Powered Company Collaboration
 
-A Multi Agent for evaluating and managing partnerships between companies.
+A Multi Agent Rag System for evaluating and managing partnerships between companies.
 
 **Link:** https://srv2184567.hstgr.cloud
 
