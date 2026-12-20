@@ -4142,7 +4142,8 @@ h1, h2, h3, h4, h5, h6 { color: #F4D58D !important; font-family: Georgia, 'Times
     color: #4A0E1F;
 }
 .stButton > button:hover p, .stFormSubmitButton > button:hover p { color: #4A0E1F; }
-button[kind^="primary"], button[kind^="primary"] p { background: #D4AF37; color: #4A0E1F !important; }
+button[kind^="primary"]:enabled { background: #D4AF37; }
+button[kind^="primary"]:enabled p { color: #4A0E1F !important; }
 
 [data-testid="stAlertContainer"] { background: #5E1529; border: 1px solid #8A6A2F; }
 [data-testid="stAlertContainer"] * { color: #F4D58D !important; }
@@ -6511,4 +6512,4 @@ def show_rag_status_banner():
         Then restart the application.
         """)
 if __name__ == "__main__":
-    main()
+    main()
