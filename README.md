@@ -1,6 +1,6 @@
 # Nexus Sphere: AI-Powered Company Collaboration
 
-A Streamlit web app for evaluating and managing partnerships between companies.
+A Multi Agent for evaluating and managing partnerships between companies.
 
 **Live demo:** https://srv2184567.hstgr.cloud
 
