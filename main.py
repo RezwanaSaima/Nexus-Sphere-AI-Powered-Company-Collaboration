@@ -4148,6 +4148,8 @@ button[kind^="primary"]:enabled p { color: #4A0E1F !important; }
 [data-testid="stAlertContainer"] { background: #5E1529; border: 1px solid #8A6A2F; }
 [data-testid="stAlertContainer"] * { color: #F4D58D !important; }
 [data-testid="stMetricValue"] { color: #F4D58D; }
+
+[data-testid="stMainMenu"], [data-testid="stStatusWidget"], [data-testid="stAppDeployButton"], [data-testid="stDecoration"] { display: none; }
 </style>
     """, unsafe_allow_html=True)
     
