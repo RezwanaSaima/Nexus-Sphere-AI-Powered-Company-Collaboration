@@ -2,7 +2,7 @@
 
 A Streamlit web app for evaluating and managing partnerships between companies.
 
-**Live demo:** https://nexus-sphere-production.up.railway.app
+**Live demo:** https://srv2184567.hstgr.cloud
 
 ## Features
 
@@ -36,4 +36,4 @@ streamlit run main.py
 
 ## Deployment
 
-The included `Dockerfile` builds the app for Railway or any container host.
+The included `Dockerfile` builds the app for any container host.
