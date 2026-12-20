@@ -177,7 +177,17 @@ class CompanyProfile:
 class UnifiedDatabase:
     """Enhanced unified database for all system components"""
     
-    def __init__(self, db_path='unified_partnership.db'):
+    def __init__(self, db_path=None):
+        if db_path is None:
+            db_path = 'unified_partnership.db'
+            # On a server, DATA_DIR points to persistent storage; seed it on first run
+            data_dir = os.getenv('DATA_DIR')
+            if data_dir:
+                import shutil
+                target = os.path.join(data_dir, db_path)
+                if not os.path.exists(target):
+                    shutil.copy(db_path, target)
+                db_path = target
         self.db_path = db_path
         self.init_database()
         self._setup_connection_params()

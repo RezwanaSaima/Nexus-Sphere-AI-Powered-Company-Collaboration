@@ -8,3 +8,4 @@ chroma_db/
 .venv/
 chroma_data/
 faiss_data/
+__pycache__/

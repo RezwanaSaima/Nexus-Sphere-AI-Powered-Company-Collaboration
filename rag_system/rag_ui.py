@@ -2,6 +2,7 @@
 Streamlit UI components for Advanced RAG System
 """
 
+import os
 import streamlit as st
 import asyncio
 from pathlib import Path
@@ -29,10 +30,10 @@ def show_advanced_rag_system():
                     db=st.session_state.db,
                     collection_name="nexus_sphere_knowledge",
                     vector_store_type=vector_store_type,  # "chroma" or "faiss"
-                    persist_directory=f"./{vector_store_type}_data"
+                    persist_directory=os.path.join(os.getenv("DATA_DIR", "."), f"{vector_store_type}_data")
                 )
                 st.success(f"✅ RAG System initialized with {vector_store_type.upper()}!")
-                st.info(f"📁 Data stored in: `./{vector_store_type}_data/`")
+                st.info(f"📁 Data stored in: `{vector_store_type}_data/`")
                 
             except Exception as e:
                 st.error(f"❌ Failed to initialize RAG system: {e}")
