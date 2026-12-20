@@ -32,7 +32,7 @@ class SecApiExtractorFetcher:
         self.query_api = QueryApi(api_key=api_key)
         self.extractor_api = ExtractorApi(api_key=api_key)
         
-        logger.info("✅ Initialized sec-api.io with Extractor API")
+        logger.info("Initialized sec-api.io with Extractor API")
     
     async def fetch_company_filings(
         self,
@@ -138,10 +138,10 @@ class SecApiExtractorFetcher:
                     
                     if section_text:
                         extracted_data[f"Item {section}"] = section_text
-                        logger.info(f"  ✅ Extracted Item {section}: {len(section_text)} chars")
+                        logger.info(f"  Extracted Item {section}: {len(section_text)} chars")
                 
                 except Exception as e:
-                    logger.warning(f"  ⚠️ Could not extract Item {section}: {e}")
+                    logger.warning(f"  Could not extract Item {section}: {e}")
             
             if not extracted_data:
                 logger.warning("No sections extracted!")

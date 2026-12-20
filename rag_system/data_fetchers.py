@@ -94,7 +94,7 @@ class SECFilingsFetcher:
         self.cik_cache = {}
         self._load_cik_cache()
         
-        logger.info(f"✅ SEC Fetcher initialized with email: {email}")
+        logger.info(f"SEC Fetcher initialized with email: {email}")
     
     def _load_cik_cache(self):
         """Load CIK cache from disk"""
@@ -103,7 +103,7 @@ class SECFilingsFetcher:
             try:
                 with open(cache_file, 'r') as f:
                     self.cik_cache = json.load(f)
-                logger.info(f"✅ Loaded {len(self.cik_cache)} CIK mappings from cache")
+                logger.info(f"Loaded {len(self.cik_cache)} CIK mappings from cache")
             except Exception as e:
                 logger.warning(f"Could not load CIK cache: {e}")
                 self.cik_cache = {}
@@ -116,7 +116,7 @@ class SECFilingsFetcher:
         try:
             with open(cache_file, 'w') as f:
                 json.dump(self.cik_cache, f, indent=2)
-            logger.info(f"✅ Saved {len(self.cik_cache)} CIK mappings to cache")
+            logger.info(f"Saved {len(self.cik_cache)} CIK mappings to cache")
         except Exception as e:
             logger.error(f"Could not save CIK cache: {e}")
     

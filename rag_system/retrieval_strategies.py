@@ -205,12 +205,12 @@ class ReRankingRetriever:
                     google_api_key=gemini_key,
                     temperature=0
                 )
-                logger.info("✅ Re-ranking LLM initialized")
+                logger.info("Re-ranking LLM initialized")
             else:
                 self.llm = None
-                logger.warning("⚠️ No Gemini API key - re-ranking will use fallback scoring")
+                logger.warning("No Gemini API key - re-ranking will use fallback scoring")
         except Exception as e:
-            logger.warning(f"⚠️ Could not initialize re-ranking LLM: {e}")
+            logger.warning(f"Could not initialize re-ranking LLM: {e}")
             self.llm = None
     
     def rerank(

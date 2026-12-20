@@ -174,7 +174,7 @@ def create_realistic_test():
         
         # Check if it's the constant 15.4%
         if abs(prob - 0.154) < 0.001:
-            print("  ⚠️ WARNING: Got the constant 15.4% prediction!")
+            print("  WARNING: Got the constant 15.4% prediction!")
 
 if __name__ == "__main__":
     # Run diagnostics

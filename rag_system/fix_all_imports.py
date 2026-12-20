@@ -38,10 +38,10 @@ def fix_imports_in_file(file_path):
     
     if content != original:
         file_path.write_text(content, encoding='utf-8')
-        print(f"✅ Fixed: {file_path.name}")
+        print(f"Fixed: {file_path.name}")
         return True
     else:
-        print(f"⏭️  No changes: {file_path.name}")
+        print(f" No changes: {file_path.name}")
         return False
 
 # Fix all Python files in rag_system
@@ -64,5 +64,5 @@ for filename in python_files:
         if fix_imports_in_file(file_path):
             fixed_count += 1
 
-print(f"\n✅ Fixed {fixed_count} files")
-print("\n🎯 Now run: python test_rag_imports.py")
+print(f"\nFixed {fixed_count} files")
+print("\nNow run: python test_rag_imports.py")

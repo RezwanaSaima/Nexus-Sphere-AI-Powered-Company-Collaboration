@@ -11,7 +11,7 @@ content = file_path.read_text(encoding='utf-8')
 # Backup original
 backup_path = Path('rag_system/data_fetchers.py.backup')
 backup_path.write_text(content, encoding='utf-8')
-print(f"✅ Backed up original to {backup_path}")
+print(f"Backed up original to {backup_path}")
 
 # Fix 1: Update get_cik method to use company_tickers.json endpoint
 get_cik_new = '''    async def get_cik(self, ticker: str) -> Optional[str]:
@@ -65,9 +65,9 @@ get_cik_new = '''    async def get_cik(self, ticker: str) -> Optional[str]:
 get_cik_pattern = r'    async def get_cik\(self, ticker: str\) -> Optional\[str\]:.*?return None'
 content = re.sub(get_cik_pattern, get_cik_new, content, flags=re.DOTALL)
 
-print("✅ Updated get_cik method")
+print("Updated get_cik method")
 
 # Save
 file_path.write_text(content, encoding='utf-8')
-print(f"✅ Saved changes to {file_path}")
+print(f"Saved changes to {file_path}")
 print("\nNow add 'import requests' and 'import time' to the imports if not already there")

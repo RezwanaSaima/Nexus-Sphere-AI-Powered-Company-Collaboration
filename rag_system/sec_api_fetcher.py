@@ -39,7 +39,7 @@ class SecApiFetcher:
         self.query_api = QueryApi(api_key=api_key)
         self.render_api = RenderApi(api_key=api_key)
         
-        logger.info("✅ Initialized sec-api.io fetcher")
+        logger.info("Initialized sec-api.io fetcher")
     
     async def fetch_company_filings(
         self,

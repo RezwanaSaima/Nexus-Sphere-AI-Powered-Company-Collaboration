@@ -52,4 +52,4 @@ content = re.sub(
 )
 
 file_path.write_text(content, encoding='utf-8')
-print("✅ Fixed query result dictionary in advanced_rag.py")
+print("Fixed query result dictionary in advanced_rag.py")

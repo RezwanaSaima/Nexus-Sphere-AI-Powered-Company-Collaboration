@@ -96,7 +96,7 @@ def display_company_filings(cik, company_info, filings):
     name = company_info['name']
     
     print(f"\n{'='*80}")
-    print(f"📊 {name} ({ticker}) - CIK: {cik}")
+    print(f"{name} ({ticker}) - CIK: {cik}")
     print(f"{'='*80}")
     
     if not filings:
@@ -104,12 +104,12 @@ def display_company_filings(cik, company_info, filings):
         return
     
     for filing in filings:
-        print(f"\n  📄 Form Type: {filing['formType']}")
-        print(f"  📅 Filing Date: {filing['filingDate']}")
-        print(f"  📋 Report Date: {filing['reportDate']}")
-        print(f"  📝 Description: {filing['primaryDocDescription']}")
-        print(f"  🔗 Document URL: {filing['documentUrl']}")
-        print(f"  📥 Accession Number: {filing['accessionNumber']}")
+        print(f"\n  Form Type: {filing['formType']}")
+        print(f"  Filing Date: {filing['filingDate']}")
+        print(f"  Report Date: {filing['reportDate']}")
+        print(f"  Description: {filing['primaryDocDescription']}")
+        print(f"  Document URL: {filing['documentUrl']}")
+        print(f"  Accession Number: {filing['accessionNumber']}")
         print(f"  {'-'*76}")
 
 def download_filing(filing, cik, ticker):
@@ -128,19 +128,19 @@ def download_filing(filing, cik, ticker):
         with open(filename, 'wb') as f:
             f.write(response.content)
         
-        print(f"✅ Downloaded: {filename}")
+        print(f"Downloaded: {filename}")
         return filename
     except requests.exceptions.RequestException as e:
-        print(f"❌ Error downloading filing: {e}")
+        print(f"Error downloading filing: {e}")
         return None
 
 def main():
     """
     Main function to fetch and display filings for top 10 companies
     """
-    print("🔍 Fetching 10-K and 10-Q reports for Top 10 Companies from SEC EDGAR...")
+    print("Fetching 10-K and 10-Q reports for Top 10 Companies from SEC EDGAR...")
     print("=" * 80)
-    print("\n⚠️  IMPORTANT: Update the User-Agent in HEADERS with your name and email!")
+    print("\n IMPORTANT: Update the User-Agent in HEADERS with your name and email!")
     print("=" * 80)
     
     all_results = {}
@@ -173,7 +173,7 @@ def main():
         json.dump(all_results, f, indent=2)
     
     print(f"\n{'='*80}")
-    print("✅ Data fetch complete! Summary saved to 'sec_filings_summary.json'")
+    print("Data fetch complete! Summary saved to 'sec_filings_summary.json'")
     print(f"{'='*80}")
     
     # Optional: Download first filing for first company (uncomment to use)

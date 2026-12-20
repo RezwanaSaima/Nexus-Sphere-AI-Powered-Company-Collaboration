@@ -69,17 +69,17 @@ try:
     # Try to import
     from rag_system import show_advanced_rag_system
     RAG_AVAILABLE = True
-    logger.info("✅ RAG system available")
+    logger.info("RAG system available")
     
 except ImportError as e:
     RAG_AVAILABLE = False
     RAG_ERROR = str(e)
-    logger.warning(f"⚠️ RAG system not available: {e}")
-    logger.info("💡 Run: python test_rag_imports.py to diagnose")
+    logger.warning(f"RAG system not available: {e}")
+    logger.info("Run: python test_rag_imports.py to diagnose")
 except Exception as e:
     RAG_AVAILABLE = False
     RAG_ERROR = str(e)
-    logger.error(f"❌ Unexpected error loading RAG: {e}")
+    logger.error(f"Unexpected error loading RAG: {e}")
     import traceback
     logger.error(traceback.format_exc())
 
@@ -474,7 +474,7 @@ class UnifiedDatabase:
                 )
                 duplicate = cursor.fetchone()
                 if duplicate:
-                    logger.info(f"♻️ Company {profile.ticker_symbol} exists (ID: {duplicate[0]})")
+                    logger.info(f"Company {profile.ticker_symbol} exists (ID: {duplicate[0]})")
                     conn.close()
                     return duplicate[0]
             
@@ -494,7 +494,7 @@ class UnifiedDatabase:
                 cursor.execute(sql, values)
                 result_id = profile_id
                 
-                logger.info(f"✅ Updated: {profile.name} (ID: {profile_id})")
+                logger.info(f"Updated: {profile.name} (ID: {profile_id})")
                 
             else:
                 # INSERT
@@ -506,7 +506,7 @@ class UnifiedDatabase:
                 cursor.execute(sql, values)
                 result_id = cursor.lastrowid
                 
-                logger.info(f"✅ Inserted: {profile.name} (ID: {result_id})")
+                logger.info(f"Inserted: {profile.name} (ID: {result_id})")
             
             # CRITICAL: Commit the transaction
             conn.commit()
@@ -516,9 +516,9 @@ class UnifiedDatabase:
             verification = cursor.fetchone()
             
             if verification:
-                logger.info(f"✓ Verified in DB: {verification[0]}")
+                logger.info(f"Verified in DB: {verification[0]}")
             else:
-                logger.error(f"✗ Verification failed for ID: {result_id}")
+                logger.error(f"Verification failed for ID: {result_id}")
                 conn.rollback()
                 raise Exception("Save verification failed")
             
@@ -531,16 +531,16 @@ class UnifiedDatabase:
                 cursor.execute("SELECT id, name FROM companies WHERE ticker_symbol=?", (profile.ticker_symbol,))
                 existing = cursor.fetchone()
                 if existing:
-                    logger.info(f"♻️ Using existing: {existing[1]} (ID: {existing[0]})")
+                    logger.info(f"Using existing: {existing[1]} (ID: {existing[0]})")
                     conn.close()
                     return existing[0]
             
-            logger.error(f"❌ Integrity error: {e}")
+            logger.error(f"Integrity error: {e}")
             raise
             
         except Exception as e:
             conn.rollback()
-            logger.error(f"❌ Save failed for {profile.name}: {e}")
+            logger.error(f"Save failed for {profile.name}: {e}")
             raise
             
         finally:
@@ -563,7 +563,7 @@ class UnifiedDatabase:
             return None
             
         except Exception as e:
-            logger.error(f"❌ Failed to get company {company_id}: {e}")
+            logger.error(f"Failed to get company {company_id}: {e}")
             return None
             
         finally:
@@ -586,7 +586,7 @@ class UnifiedDatabase:
             return None
             
         except Exception as e:
-            logger.error(f"❌ Failed to get company by ticker {ticker}: {e}")
+            logger.error(f"Failed to get company by ticker {ticker}: {e}")
             return None
             
         finally:
@@ -601,7 +601,7 @@ class UnifiedDatabase:
             return companies_df.to_dict('records')
             
         except Exception as e:
-            logger.error(f"❌ Failed to get all companies: {e}")
+            logger.error(f"Failed to get all companies: {e}")
             return []
             
         finally:
@@ -629,11 +629,11 @@ class UnifiedDatabase:
             cursor.execute("DELETE FROM companies WHERE id=?", (company_id,))
             conn.commit()
             
-            logger.info(f"✅ Deleted company ID: {company_id}")
+            logger.info(f"Deleted company ID: {company_id}")
             return True
             
         except Exception as e:
-            logger.error(f"❌ Failed to delete company {company_id}: {e}")
+            logger.error(f"Failed to delete company {company_id}: {e}")
             conn.rollback()
             return False
             
@@ -664,7 +664,7 @@ class UnifiedDatabase:
             return companies_df.to_dict('records')
             
         except Exception as e:
-            logger.error(f"❌ Failed to search companies: {e}")
+            logger.error(f"Failed to search companies: {e}")
             return []
             
         finally:
@@ -870,7 +870,7 @@ class PortfolioManager:
             
             portfolio_id = cursor.lastrowid
             conn.commit()
-            logger.info(f"✅ Created portfolio: {portfolio.name} (ID: {portfolio_id})")
+            logger.info(f"Created portfolio: {portfolio.name} (ID: {portfolio_id})")
             return portfolio_id
             
         except Exception as e:
@@ -908,7 +908,7 @@ class PortfolioManager:
             # Update portfolio total value
             self._update_portfolio_value(holding.portfolio_id)
             
-            logger.info(f"✅ Added holding: {holding.ticker_symbol} to portfolio {holding.portfolio_id}")
+            logger.info(f"Added holding: {holding.ticker_symbol} to portfolio {holding.portfolio_id}")
             return holding_id
             
         except Exception as e:
@@ -948,7 +948,7 @@ class PortfolioManager:
             cursor.execute(query, (portfolio_id,))
             rows = cursor.fetchall()
             
-            logger.info(f"📊 Retrieved {len(rows)} holdings for portfolio {portfolio_id}")
+            logger.info(f"Retrieved {len(rows)} holdings for portfolio {portfolio_id}")
             
             holdings = []
             for row in rows:
@@ -969,7 +969,7 @@ class PortfolioManager:
             return holdings
             
         except Exception as e:
-            logger.error(f"❌ Failed to get holdings for portfolio {portfolio_id}: {e}")
+            logger.error(f"Failed to get holdings for portfolio {portfolio_id}: {e}")
             import traceback
             logger.error(traceback.format_exc())
             return []
@@ -1251,7 +1251,7 @@ class FinancialAnalyticsAI:
                 self.memory = ConversationBufferMemory()
                 self.setup_chains()
                 self.available = True
-                logger.info("✅ Financial Analytics AI initialized")
+                logger.info("Financial Analytics AI initialized")
             except Exception as e:
                 logger.error(f"Failed to initialize Financial AI: {e}")
                 self.available = False
@@ -1550,20 +1550,20 @@ class MarketSentimentAnalyzer:
             logger.error(f"Failed to calculate market sentiment: {e}")
             # Return default values
             return {
-                'Momentum': {'score': 50, 'status': '🟡 Neutral'},
-                'Volatility': {'score': 50, 'status': '🟡 Moderate'},
-                'Risk Appetite': {'score': 50, 'status': '🟡 Neutral'},
-                'Liquidity': {'score': 50, 'status': '🟡 Moderate'}
+                'Momentum': {'score': 50, 'status': 'Neutral'},
+                'Volatility': {'score': 50, 'status': 'Moderate'},
+                'Risk Appetite': {'score': 50, 'status': 'Neutral'},
+                'Liquidity': {'score': 50, 'status': 'Moderate'}
             }
     
     def _get_status(self, score: float) -> str:
         """Convert score to status with emoji"""
         if score >= 70:
-            return "🟢 Strong"
+            return "Strong"
         elif score >= 50:
-            return "🟡 Moderate"
+            return "Moderate"
         else:
-            return "🔴 Weak"
+            return "Weak"
 
 class TrendAnalyzer:
     """Advanced trend analysis for portfolios"""
@@ -2142,7 +2142,7 @@ class PartnershipPredictionModel:
                 }
                 
                 self.model_trained = True
-                logger.info(f"✅ ML model loaded successfully: {self.model_info['model_type']}")
+                logger.info(f"ML model loaded successfully: {self.model_info['model_type']}")
                 logger.info(f"   Features: {len(self.feature_names)}, Scaler: {self.model_info['has_scaler']}")
                 
         except FileNotFoundError:
@@ -2288,7 +2288,7 @@ class PartnershipPredictionModel:
         }
         
         self.model_trained = True
-        logger.info(f"✅ Default model created successfully")
+        logger.info(f"Default model created successfully")
         logger.info(f"   Train accuracy: {train_score:.2%}, Test accuracy: {test_score:.2%}")
         logger.info(f"   Top features: {', '.join([f[0] for f in top_features[:3]])}")
     
@@ -2495,7 +2495,7 @@ class PartnershipPredictionModel:
                     logger.error("Falling back to rule-based prediction")
                     return self.rule_based_prediction(data)
                 
-                logger.info(f"✅ ML Prediction: {probability:.1%}")
+                logger.info(f"ML Prediction: {probability:.1%}")
                 self.last_prediction_source = f"ML Model ({self.model_info['model_type']})"
                 
                 return float(probability)
@@ -2560,7 +2560,7 @@ class PartnershipPredictionModel:
         
         final_score = min(max(score, 0), 1)
         
-        logger.info(f"✅ Rule-based prediction: {final_score:.1%}")
+        logger.info(f"Rule-based prediction: {final_score:.1%}")
         logger.debug(f"Score breakdown: {score_components}")
         
         return final_score
@@ -2885,19 +2885,19 @@ class SystemLimitations:
         """Generate implementation status report"""
         report = "# NEXUS SPHERE IMPLEMENTATION STATUS\n\n"
         
-        report += "## ✅ Fully Implemented Features\n"
+        report += "## Fully Implemented Features\n"
         for item in cls.IMPLEMENTATION_STATUS['FULLY_IMPLEMENTED']:
             report += f"- {item}\n"
         
-        report += "\n## ⚠️ Partially Implemented Features\n"
+        report += "\n## Partially Implemented Features\n"
         for item in cls.IMPLEMENTATION_STATUS['PARTIALLY_IMPLEMENTED']:
             report += f"- {item}\n"
         
-        report += "\n## 🔮 Future Work (Conceptual)\n"
+        report += "\n## Future Work (Conceptual)\n"
         for item in cls.IMPLEMENTATION_STATUS['CONCEPTUAL_FUTURE_WORK']:
             report += f"- {item}\n"
         
-        report += "\n## ⚠️ Known Limitations\n"
+        report += "\n## Known Limitations\n"
         for item in cls.IMPLEMENTATION_STATUS['KNOWN_LIMITATIONS']:
             report += f"- {item}\n"
         
@@ -3868,7 +3868,7 @@ def show_enhanced_company_form(profile: CompanyProfile = None, key_prefix=""):
     if profile is None:
         profile = CompanyProfile()
     
-    st.subheader("📋 Company Profile")
+    st.subheader("Company Profile")
     
     # Progress indicator for form completion
     filled_fields = sum(1 for field in ['name', 'industry', 'revenue', 'description'] 
@@ -3877,7 +3877,7 @@ def show_enhanced_company_form(profile: CompanyProfile = None, key_prefix=""):
     st.progress(progress)
     
     # Basic Information
-    with st.expander("📊 Basic Information", expanded=True):
+    with st.expander("Basic Information", expanded=True):
         col1, col2 = st.columns(2)
         with col1:
             profile.name = st.text_input("Company Name *", value=profile.name, 
@@ -3932,7 +3932,7 @@ def show_enhanced_company_form(profile: CompanyProfile = None, key_prefix=""):
                                                     key=f"{key_prefix}_employees")
     
     # Business Details
-    with st.expander("💼 Business Details"):
+    with st.expander("Business Details"):
         profile.description = st.text_area(
             "Company Description *", 
             value=profile.description, 
@@ -3977,7 +3977,7 @@ def show_enhanced_company_form(profile: CompanyProfile = None, key_prefix=""):
                                            key=f"{key_prefix}_growth") / 100
     
     # Technical Capabilities
-    with st.expander("🔧 Technical Capabilities"):
+    with st.expander("Technical Capabilities"):
         col1, col2 = st.columns(2)
         with col1:
             profile.tech_stack = st.text_area("Technology Stack", 
@@ -4006,7 +4006,7 @@ def show_enhanced_company_form(profile: CompanyProfile = None, key_prefix=""):
             )
     
     # ESG Information
-    with st.expander("🌱 ESG & Sustainability"):
+    with st.expander("ESG & Sustainability"):
         profile.sustainability_score = st.slider(
             "Sustainability Score",
             min_value=0.0,
@@ -4046,7 +4046,7 @@ def show_enhanced_company_form(profile: CompanyProfile = None, key_prefix=""):
             )
     
     # Contact Information
-    with st.expander("📞 Contact Information"):
+    with st.expander("Contact Information"):
         col1, col2 = st.columns(2)
         with col1:
             profile.primary_contact = st.text_input(
@@ -4070,7 +4070,7 @@ def show_enhanced_company_form(profile: CompanyProfile = None, key_prefix=""):
 
 def show_system_validation():
     """Show system validation and benchmarks"""
-    st.title("🔬 System Validation & Performance")
+    st.title("System Validation & Performance")
     
     tab1, tab2, tab3, tab4 = st.tabs(["Validation Cases", "Benchmarks", "System Status", "Limitations"])
     
@@ -4122,7 +4122,7 @@ def show_system_validation():
 def main():
     st.set_page_config(
         page_title="Nexus Sphere",
-        page_icon="🚀",
+        page_icon="assets/icon.png",
         layout="wide",
         initial_sidebar_state="expanded"
     )
@@ -4131,476 +4131,22 @@ def main():
     st.markdown("""
 
 <style>
-/* Modern color scheme and typography */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+h1, h2, h3, h4, h5, h6 { color: #F4D58D !important; font-family: Georgia, 'Times New Roman', serif; }
 
-* {
-    font-family: 'Inter', sans-serif;
-}
-
-/* Updated gradient backgrounds with better contrast */
-.stApp {
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-}
-
-.main {
-    background: rgba(255, 255, 255, 0.98);
-    border-radius: 20px;
-    margin: 20px;
-    padding: 30px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
-}
-
-/* Sidebar styling with better contrast */
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
-    border-radius: 0 20px 20px 0;
-}
-
-section[data-testid="stSidebar"] .block-container {
-    padding-top: 2rem;
-}
-
-/* FORCE ALL SIDEBAR TEXT TO BE WHITE - Using multiple selectors for maximum coverage */
-section[data-testid="stSidebar"],
-section[data-testid="stSidebar"] * {
-    color: white !important;
-}
-
-/* Target all possible Streamlit emotion cache classes in sidebar */
-section[data-testid="stSidebar"] [class*="css-"],
-section[data-testid="stSidebar"] [class*="st-emotion-cache-"] {
-    color: white !important;
-}
-
-/* Specific targeting for paragraph tags that might have inline styles */
-section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] div p,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: white !important;
-}
-
-/* Button styling with better accessibility */
-.stButton > button {
-    background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
-    color: white !important;
-    border: none;
-    border-radius: 10px;
-    padding: 0.75rem 2rem;
-    font-weight: 500;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-    min-height: 2.5rem;
-}
-
-.stButton > button:hover {
-    background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-}
-
-/* Card styling with improved contrast */
-div[data-testid="stExpander"] {
-    background: white;
-    border-radius: 15px;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    margin-bottom: 1rem;
-}
-
-div[data-testid="stExpander"] summary {
-    color: #1e293b !important;
-    font-weight: 500;
-}
-
-/* Fix ALL header colors - this is the main fix for white text issue */
-h1, h2, h3, h4, h5, h6 {
-    color: #1e293b !important;
-    font-weight: 700;
-}
-
-.main h1, .main h2, .main h3, .main h4, .main h5, .main h6 {
-    color: #1e293b !important;
-}
-
-/* Specific fixes for Streamlit's generated headers */
-.css-10trblm, .css-1629p8f, .css-16huue1 {
-    color: #1e293b !important;
-}
-
-h1 {
-    font-size: 2.5rem;
-    line-height: 1.2;
-    color: #1e293b !important;
-}
-
-h2 {
-    font-size: 1.875rem;
-    line-height: 1.3;
-    color: #1e293b !important;
-}
-
-h3 {
-    font-size: 1.5rem;
-    line-height: 1.4;
-    color: #1e293b !important;
-}
-
-/* Form inputs with better styling - FIX for dark backgrounds */
-.stTextInput > div > div > input,
-.stSelectbox > div > div > select,
-.stTextArea > div > div > textarea,
-.stNumberInput > div > div > input {
-    border-radius: 8px;
-    border: 1px solid #d1d5db !important;
-    padding: 0.75rem;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-    background-color: white !important;
-    color: #374151 !important;
-}
-
-/* Fix for number input specific dark background issue */
-.stNumberInput > div > div > input[type="number"],
-input[type="number"],
-input[type="text"] {
-    background-color: white !important;
-    color: #374151 !important;
-}
-
-/* Fix selectbox dropdown arrow and background */
-.stSelectbox > div > div > select {
-    background-color: white !important;
-    color: #374151 !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 9L2 5h8z' fill='%23374151'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    padding-right: 2.5rem;
-}
-
-/* Fix multiselect background */
-.stMultiSelect > div > div {
-    background-color: white !important;
-}
-
-.stMultiSelect [data-baseweb="select"] {
-    background-color: white !important;
-}
-
-.stMultiSelect [data-baseweb="select"] > div {
-    background-color: white !important;
-}
-
-/* Fix date input dark background */
-.stDateInput > div > div > input {
-    background-color: white !important;
-    color: #374151 !important;
-}
-
-/* Fix input labels */
-.stTextInput label, .stSelectbox label, .stTextArea label, .stNumberInput label,
-.stDateInput label, .stTimeInput label, .stSlider label, .stMultiSelect label {
-    color: #374151 !important;
-    font-weight: 500;
-}
-
-.stTextInput > div > div > input:focus,
-.stSelectbox > div > div > select:focus,
-.stTextArea > div > div > textarea:focus,
-.stNumberInput > div > div > input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-/* Progress bar */
-.stProgress > div > div {
-    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
-    border-radius: 10px;
-    height: 8px;
-}
-
-.stProgress > div {
-    background-color: #e5e7eb;
-    border-radius: 10px;
-}
-
-/* Tabs styling */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    background: #f8fafc;
-    padding: 0.5rem;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-}
-
-.stTabs [data-baseweb="tab"] {
-    border-radius: 8px;
-    padding: 0.75rem 1.5rem;
-    background: white;
-    border: 1px solid #e2e8f0;
-    color: #64748b !important;
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
-
-.stTabs [aria-selected="true"] {
-    background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
-    color: white !important;
-    border-color: transparent;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
-}
-
-/* Alert boxes */
-.stAlert {
-    border-radius: 12px;
-    border-left: 4px solid;
-    padding: 1rem 1.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    margin: 1rem 0;
-}
-
-/* Dataframe styling */
-.stDataFrame {
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    border: 1px solid #e2e8f0;
-}
-
-/* Sidebar buttons - improved visibility */
-section[data-testid="stSidebar"] .stButton > button {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: white !important;
-    width: 100%;
-    text-align: left;
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    font-size: 0.9rem;
-    min-height: 2.5rem;
-    display: flex;
-    align-items: center;
-}
-
-section[data-testid="stSidebar"] .stButton > button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateX(3px);
-    border-color: rgba(255, 255, 255, 0.3);
-}
-
-/* Fix sidebar text colors - comprehensive white text */
-section[data-testid="stSidebar"] h1,
-section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3,
-section[data-testid="stSidebar"] h4,
-section[data-testid="stSidebar"] h5,
-section[data-testid="stSidebar"] h6,
-section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] span,
-section[data-testid="stSidebar"] div,
-section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] .stMarkdown,
-section[data-testid="stSidebar"] .element-container,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-section[data-testid="stSidebar"] [class*="css-"],
-section[data-testid="stSidebar"] [class*="st-"] {
-    color: white !important;
-}
-
-/* Sidebar specific text elements */
-section[data-testid="stSidebar"] .stSelectbox label,
-section[data-testid="stSidebar"] .stMultiSelect label,
-section[data-testid="stSidebar"] .stTextInput label,
-section[data-testid="stSidebar"] .stNumberInput label {
-    color: white !important;
-}
-
-/* Sidebar metric text */
-section[data-testid="stSidebar"] [data-testid="metric-container"] > div {
-    color: white !important;
-}
-
-/* Extra specific targeting for stubborn elements */
-.css-1d391kg p,
-[data-testid="stSidebar"] .css-1d391kg p {
-    color: white !important;
-}
-
-/* Plotly charts enhancement */
-.js-plotly-plot, .stPlotlyChart, .stAltairChart {
-    position: relative;
-    z-index: 1;
-    margin-top: 1rem;
-    border-radius: 12px;
-    background: #1e293b;
-    padding: 1rem;
-}
-
-/* Fix selectbox and multiselect text colors */
-.stSelectbox > div > div {
-    background-color: white;
+.stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
+    border: 1px solid #D4AF37;
     border-radius: 8px;
 }
-
-.stSelectbox > div > div > select {
-    color: #374151 !important;
-    background-color: white !important;
+.stButton > button:hover, .stFormSubmitButton > button:hover {
+    background: #D4AF37;
+    color: #4A0E1F;
 }
+.stButton > button:hover p, .stFormSubmitButton > button:hover p { color: #4A0E1F; }
+button[kind^="primary"], button[kind^="primary"] p { background: #D4AF37; color: #4A0E1F !important; }
 
-.stMultiSelect > div > div {
-    background-color: white;
-    border-radius: 8px;
-}
-
-.stMultiSelect [data-baseweb="select"] {
-    color: #374151 !important;
-}
-
-/* Text styling improvements */
-.stMarkdown {
-    color: #374151 !important;
-    line-height: 1.6;
-}
-
-/* Ensure all paragraph text is visible */
-p {
-    color: #374151 !important;
-}
-
-.main p {
-    color: #374151 !important;
-}
-
-/* Info, success, warning, error message improvements */
-.stSuccess {
-    background-color: #f0fdf4;
-    color: #166534 !important;
-    border-left-color: #10b981;
-}
-
-.stInfo {
-    background-color: #eff6ff;
-    color: #1e40af !important;
-    border-left-color: #3b82f6;
-}
-
-.stWarning {
-    background-color: #fffbeb;
-    color: #92400e !important;
-    border-left-color: #f59e0b;
-}
-
-.stError {
-    background-color: #fef2f2;
-    color: #b91c1c !important;
-    border-left-color: #ef4444;
-}
-
-/* Metric value and label colors */
-[data-testid="metric-container"] {
-    background-color: rgba(255, 255, 255, 0.8);
-    padding: 1rem;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-[data-testid="metric-container"] > div:nth-child(1) {
-    color: #64748b !important;
-}
-
-[data-testid="metric-container"] > div:nth-child(2) {
-    color: #1e293b !important;
-}
-
-[data-testid="metric-container"] > div:nth-child(3) {
-    color: #10b981 !important;
-}
-
-/* Expander header text color fix */
-.streamlit-expanderHeader {
-    color: #1e293b !important;
-    font-weight: 500;
-}
-
-/* Fix for any remaining white text on white background */
-.element-container, .row-widget, .stMarkdown > div {
-    color: #374151 !important;
-}
-
-/* Radio button and checkbox text colors */
-.stRadio > label, .stCheckbox > label {
-    color: #374151 !important;
-}
-
-.stRadio > div > label > div:nth-child(2),
-.stCheckbox > div > label > div:nth-child(2) {
-    color: #374151 !important;
-}
-
-/* File uploader text */
-.stFileUploader > label {
-    color: #374151 !important;
-}
-
-/* Slider labels */
-.stSlider > div > div > div > div {
-    color: #374151 !important;
-}
-
-/* Date input labels */
-.stDateInput > label {
-    color: #374151 !important;
-}
-
-/* Column headers in dataframes */
-.stDataFrame th {
-    color: #1e293b !important;
-    background-color: #f8fafc !important;
-}
-
-.stDataFrame td {
-    color: #374151 !important;
-}
-
-/* Fix any custom HTML content colors */
-div[data-testid="stMarkdownContainer"] h1,
-div[data-testid="stMarkdownContainer"] h2,
-div[data-testid="stMarkdownContainer"] h3,
-div[data-testid="stMarkdownContainer"] p {
-    color: #1e293b !important;
-}
-
-/* Special fix for the dashboard gradient cards */
-.main div[style*="background: linear-gradient"] {
-    color: white !important;
-}
-
-.main div[style*="background: linear-gradient"] div {
-    color: white !important;
-}
-
-/* Ensure inline styles don't override our fixes */
-[style*="color: white"] {
-    color: white !important;
-}
-
-[style*="color: #"] {
-    /* Preserve explicitly set colors */
-}
-
-/* Fix for any text that might still be invisible */
-*:not([style*="color"]):not(script):not(style) {
-    color: inherit;
-}
-
-/* Ensure body text is always visible */
-body {
-    color: #374151 !important;
-}
+[data-testid="stAlertContainer"] { background: #5E1529; border: 1px solid #8A6A2F; }
+[data-testid="stAlertContainer"] * { color: #F4D58D !important; }
+[data-testid="stMetricValue"] { color: #F4D58D; }
 </style>
     """, unsafe_allow_html=True)
     
@@ -4614,28 +4160,28 @@ body {
         
         # Navigation sections with better grouping
         nav_sections = {
-            "🏢 Company Management": [
-                ("📝 Create/Edit", "CompanyManager"),
-                ("👥 View All", "Companies")
+            "Company Management": [
+                ("Create/Edit", "CompanyManager"),
+                ("View All", "Companies")
             ],
-            "🤝 Partnership Analysis": [
-                ("🎯 Wizard", "PartnershipWizard"),
-                ("🤖 Multi-Agent", "AutoGen"),
-                ("🔬 AI Predictions", "Predictions"), ("🧠 RAG Assistant", "RAGAssistant") if RAG_AVAILABLE else None,  # NEW
-                ("🌱 Sustainability", "Sustainability"),
-                ("📊 Validation", "Validation")
+            "Partnership Analysis": [
+                ("Wizard", "PartnershipWizard"),
+                ("Multi-Agent", "AutoGen"),
+                ("AI Predictions", "Predictions"), ("RAG Assistant", "RAGAssistant") if RAG_AVAILABLE else None,  # NEW
+                ("Sustainability", "Sustainability"),
+                ("Validation", "Validation")
             ],
-            "📊 Analytics & Ops": [
-                ("📊 Dashboard", "Dashboard"),
-                ("💼 Portfolio Manager", "PortfolioManager"),  # ← ADD THIS LINE
-                ("🤝 Partnerships", "Partnerships"),
-                ("📜 Contracts", "Contracts"),
-                ("⛓️ Blockchain", "Blockchain")
+            "Analytics & Ops": [
+                ("Dashboard", "Dashboard"),
+                ("Portfolio Manager", "PortfolioManager"),  # ← ADD THIS LINE
+                ("Partnerships", "Partnerships"),
+                ("Contracts", "Contracts"),
+                ("Blockchain", "Blockchain")
             ]
         }
         
         for section_title, items in nav_sections.items():
-            st.markdown(f"<p style='color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-bottom: 0.5rem;'>{section_title}</p>", unsafe_allow_html=True)
+            st.markdown(f"<p style='color: #E8C36A; font-size: 0.8rem; margin-bottom: 0.5rem;'>{section_title}</p>", unsafe_allow_html=True)
             for item in items:
                 if item is None:  # Skip if RAG not available
                     continue
@@ -4651,20 +4197,20 @@ body {
         
         st.markdown("""
         <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 1rem; backdrop-filter: blur(10px);">
-            <p style="color: white; font-weight: 600; margin-bottom: 0.5rem;">System Status</p>
+            <p style="color: #F4D58D; font-weight: 600; margin-bottom: 0.5rem;">System Status</p>
         """, unsafe_allow_html=True)
         
         col1, col2 = st.columns(2)
         with col1:
-            st.markdown(f"<p style='color: rgba(255,255,255,0.9); margin: 0;'>🏢 {len(companies)}</p>", unsafe_allow_html=True)
-            st.markdown("<p style='color: rgba(255,255,255,0.6); font-size: 0.7rem; margin: 0;'>Companies</p>", unsafe_allow_html=True)
+            st.markdown(f"<p style='color: #E8C36A; margin: 0;'>{len(companies)}</p>", unsafe_allow_html=True)
+            st.markdown("<p style='color: #E8C36A; font-size: 0.7rem; margin: 0;'>Companies</p>", unsafe_allow_html=True)
         with col2:
-            st.markdown(f"<p style='color: rgba(255,255,255,0.9); margin: 0;'>⛓️ {len(st.session_state.blockchain.chain)}</p>", unsafe_allow_html=True)
-            st.markdown("<p style='color: rgba(255,255,255,0.6); font-size: 0.7rem; margin: 0;'>Blocks</p>", unsafe_allow_html=True)
+            st.markdown(f"<p style='color: #E8C36A; margin: 0;'>{len(st.session_state.blockchain.chain)}</p>", unsafe_allow_html=True)
+            st.markdown("<p style='color: #E8C36A; font-size: 0.7rem; margin: 0;'>Blocks</p>", unsafe_allow_html=True)
         if RAG_AVAILABLE:
-            st.markdown("<p style='color: rgba(255,255,255,0.9); margin-top: 0.5rem;'>🧠 RAG: ✅ Active</p>", unsafe_allow_html=True)
+            st.markdown("<p style='color: #E8C36A; margin-top: 0.5rem;'>RAG: Active</p>", unsafe_allow_html=True)
         else:
-            st.markdown("<p style='color: rgba(255,255,255,0.6); margin-top: 0.5rem;'>🧠 RAG: ⚠️ Disabled</p>", unsafe_allow_html=True)
+            st.markdown("<p style='color: #E8C36A; margin-top: 0.5rem;'>RAG: Disabled</p>", unsafe_allow_html=True)
         
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -4711,11 +4257,11 @@ def show_dashboard():
     
     # Animated welcome message
     st.markdown("""
-    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    <div style="background: #5E1529; border: 1px solid #D4AF37; 
                 border-radius: 20px; padding: 2rem; margin-bottom: 2rem;
-                box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);">
-        <h2 style="color: white; margin: 0;">Welcome back! 👋</h2>
-        <p style="color: rgba(255,255,255,0.9); margin-top: 0.5rem;">
+                ">
+        <h2 style="margin: 0;">Welcome back! </h2>
+        <p style="color: #E8C36A; margin-top: 0.5rem;">
             Your partnership ecosystem at a glance
         </p>
     </div>
@@ -4732,30 +4278,28 @@ def show_dashboard():
     col1, col2, col3, col4 = st.columns(4)
     
     metrics_data = [
-        (col1, "🏢", "Total Companies", len(companies), "+12%"),
-        (col2, "🤝", "Active Partnerships", len(partnerships_df[partnerships_df['status'] == 'active']) if len(partnerships_df) > 0 else 0, "+5%"),
-        (col3, "💰", "Combined Revenue", f"${sum(c.get('revenue', 0) for c in companies)/1e9:.1f}B", "+18%"),
-        (col4, "🌱", "Avg Sustainability", f"{np.mean([c.get('sustainability_score', 0) for c in companies]) if companies else 0:.1f}/10", "+0.3")
+        (col1, "", "Total Companies", len(companies), "+12%"),
+        (col2, "", "Active Partnerships", len(partnerships_df[partnerships_df['status'] == 'active']) if len(partnerships_df) > 0 else 0, "+5%"),
+        (col3, "", "Combined Revenue", f"${sum(c.get('revenue', 0) for c in companies)/1e9:.1f}B", "+18%"),
+        (col4, "", "Avg Sustainability", f"{np.mean([c.get('sustainability_score', 0) for c in companies]) if companies else 0:.1f}/10", "+0.3")
     ]
     
     for col, icon, label, value, delta in metrics_data:
         with col:
             st.markdown(f"""
             <div style="
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background: #5E1529; border: 1px solid #D4AF37;
                 padding: 1.5rem;
                 border-radius: 15px;
-                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
                 text-align: center;
                 min-height: 140px;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
             ">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">{icon}</div>
-                <div style="color: #1e293b; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">{label}</div>
-                <div style="color: #1e293b; font-weight: 700; font-size: 1.8rem; margin-bottom: 0.3rem;">{value}</div>
-                <div style="color: #10b981; font-weight: 500; font-size: 0.8rem;">{delta}</div>
+                <div style="color: #E8C36A; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">{label}</div>
+                <div style="color: #F4D58D; font-weight: 700; font-size: 1.8rem; margin-bottom: 0.3rem;">{value}</div>
+                <div style="color: #C9A66B; font-weight: 500; font-size: 0.8rem;">{delta}</div>
             </div>
             """, unsafe_allow_html=True)
     
@@ -4767,11 +4311,11 @@ def show_dashboard():
             industries = pd.Series([c.get('industry', 'Unknown') for c in companies]).value_counts()
             fig = px.pie(values=industries.values, names=industries.index, 
                         title="Companies by Industry",
-                        color_discrete_sequence=px.colors.sequential.Purples)
+                        color_discrete_sequence=["#D4AF37", "#F4D58D", "#B8860B", "#E9967A", "#C9A66B", "#FFF0C2", "#A67C00", "#D9777F"])
             fig.update_layout(
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)',
-                font=dict(family="Inter", size=12)
+                font=dict(size=12)
             )
             st.plotly_chart(fig, width="stretch")
         
@@ -4780,19 +4324,18 @@ def show_dashboard():
             revenue_data['revenue_millions'] = revenue_data['revenue'] / 1e6
             fig = px.bar(revenue_data, x='name', y='revenue_millions',
                         title="Company Revenues ($ Millions)",
-                        color='revenue_millions',
-                        color_continuous_scale='Purples')
+                        color='revenue_millions')
             fig.update_layout(
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)',
-                font=dict(family="Inter", size=12)
+                font=dict(size=12)
             )
             st.plotly_chart(fig, width="stretch")
     
 
     
     # Recent Activity Feed
-    st.subheader("📈 Recent Activity")
+    st.subheader("Recent Activity")
     tab1, tab2, tab3 = st.tabs(["Recent Companies", "Partnerships", "Contracts"])
     
     with tab1:
@@ -4817,9 +4360,9 @@ def show_dashboard():
 
 def show_company_manager():
     """Enhanced company management interface"""
-    st.title("🏢 Company Profile Manager")
+    st.title("Company Profile Manager")
     
-    tab1, tab2, tab3 = st.tabs(["➕ Create New", "✏️ Edit Existing", "📥 Import"])
+    tab1, tab2, tab3 = st.tabs(["Create New", "Edit Existing", "Import"])
     
     with tab1:
         st.subheader("Create New Company Profile")
@@ -4828,11 +4371,11 @@ def show_company_manager():
         
         col1, col2 = st.columns([3, 1])
         with col2:
-            if st.button("💾 Save Company", type="primary", width="stretch"):
+            if st.button("Save Company", type="primary", width="stretch"):
                 if profile.name and profile.industry and profile.revenue > 0:
                     try:
                         company_id = st.session_state.db.save_company_profile(profile)
-                        st.success(f"✅ Company '{profile.name}' created successfully!")
+                        st.success(f"Company '{profile.name}' created successfully!")
                         st.balloons()
                         # Clear form by rerunning
                         st.session_state.current_page = "Companies"
@@ -4856,16 +4399,16 @@ def show_company_manager():
                 
                 col1, col2, col3 = st.columns([2, 1, 1])
                 with col2:
-                    if st.button("💾 Update", type="primary", width="stretch"):
+                    if st.button("Update", type="primary", width="stretch"):
                         try:
                             st.session_state.db.save_company_profile(updated_profile)
-                            st.success(f"✅ Company '{updated_profile.name}' updated!")
+                            st.success(f"Company '{updated_profile.name}' updated!")
                             st.rerun()
                         except Exception as e:
                             st.error(f"Error updating: {str(e)}")
                 
                 with col3:
-                    if st.button("🗑️ Delete", type="secondary", width="stretch"):
+                    if st.button("Delete", type="secondary", width="stretch"):
                         if st.checkbox("Confirm deletion"):
                             conn = st.session_state.db.get_connection()
                             cursor = conn.cursor()
@@ -4901,7 +4444,7 @@ def show_company_manager():
                 st.success(f"Imported {imported} companies")
     if RAG_AVAILABLE and 'advanced_rag' in st.session_state:
         st.markdown("---")
-        st.subheader("🧠 Knowledge Base Status")
+        st.subheader("Knowledge Base Status")
         
         try:
             rag = st.session_state.advanced_rag
@@ -4937,7 +4480,7 @@ def show_company_manager():
 
 def show_companies_overview():
     """Enhanced company overview with auto-discovery"""
-    st.title("👥 Companies Database")
+    st.title("Companies Database")
     
     # Top action bar
     col1, col2, col3 = st.columns([2, 1, 1])
@@ -4946,17 +4489,17 @@ def show_companies_overview():
         st.markdown("### Manage Your Company Network")
     
     with col2:
-        if st.button("🔄 Discover Companies", help="Auto-fetch from market data"):
+        if st.button("Discover Companies", help="Auto-fetch from market data"):
             st.session_state.show_discovery = True
     
     with col3:
-        if st.button("➕ Add Manual", help="Add company manually"):
+        if st.button("Add Manual", help="Add company manually"):
             st.session_state.current_page = "CompanyManager"
             st.rerun()
     
     # Company Discovery Modal
     if st.session_state.get('show_discovery', False):
-        with st.expander("🔍 Company Discovery", expanded=True):
+        with st.expander("Company Discovery", expanded=True):
             st.markdown("### Discover & Import Companies")
             
             discovery_type = st.selectbox(
@@ -4969,7 +4512,7 @@ def show_companies_overview():
             if discovery_type == "Top S&P 500":
                 limit = st.slider("Number of companies", 10, 100, 50)
                 
-                if st.button("🚀 Fetch Top Companies", type="primary"):
+                if st.button("Fetch Top Companies", type="primary"):
                     companies_to_save = discovery_service.fetch_top_sp500_companies(limit)
                     
                     if companies_to_save:
@@ -4977,7 +4520,7 @@ def show_companies_overview():
                         st.session_state.fetched_companies = companies_to_save
                         
                         # Preview
-                        st.success(f"✅ Discovered {len(companies_to_save)} companies")
+                        st.success(f"Discovered {len(companies_to_save)} companies")
                         preview_df = pd.DataFrame([{
                             'Ticker': c.ticker_symbol,
                             'Name': c.name,
@@ -4988,7 +4531,7 @@ def show_companies_overview():
                         } for c in companies_to_save[:10]])
                         st.dataframe(preview_df, use_container_width=True)
                         
-                        st.info(f"📊 Preview showing first 10 of {len(companies_to_save)} companies")
+                        st.info(f"Preview showing first 10 of {len(companies_to_save)} companies")
                 
                 # Show save button if companies are fetched
                 if 'fetched_companies' in st.session_state and st.session_state.fetched_companies:
@@ -5000,7 +4543,7 @@ def show_companies_overview():
                         st.write(f"**Ready to save {len(st.session_state.fetched_companies)} companies**")
                     
                     with col2:
-                        if st.button("💾 Save All to Database", type="primary", key="save_all_btn"):
+                        if st.button("Save All to Database", type="primary", key="save_all_btn"):
                             progress_bar = st.progress(0)
                             status_text = st.empty()
                             
@@ -5019,15 +4562,15 @@ def show_companies_overview():
                                     
                                     if existing:
                                         duplicate_count += 1
-                                        logger.info(f"♻️ Company {company.ticker_symbol} already exists")
+                                        logger.info(f"Company {company.ticker_symbol} already exists")
                                     else:
                                         saved_id = st.session_state.db.save_company_profile(company)
                                         saved_count += 1
-                                        logger.info(f"✅ Saved {company.name} with ID: {saved_id}")
+                                        logger.info(f"Saved {company.name} with ID: {saved_id}")
                                 
                                 except Exception as e:
                                     failed_count += 1
-                                    logger.error(f"❌ Failed to save {company.name}: {e}")
+                                    logger.error(f"Failed to save {company.name}: {e}")
                                 
                                 progress_bar.progress((i + 1) / len(companies_to_save))
                             
@@ -5035,11 +4578,11 @@ def show_companies_overview():
                             status_text.empty()
                             
                             # Show results
-                            st.success(f"✅ Successfully saved: {saved_count} companies")
+                            st.success(f"Successfully saved: {saved_count} companies")
                             if duplicate_count > 0:
                                 st.info(f"ℹ️ Skipped {duplicate_count} duplicates")
                             if failed_count > 0:
-                                st.warning(f"⚠️ Failed to save: {failed_count} companies")
+                                st.warning(f"Failed to save: {failed_count} companies")
                             
                             # Clear fetched companies and close discovery
                             del st.session_state.fetched_companies
@@ -5050,7 +4593,7 @@ def show_companies_overview():
                             st.rerun()
                     
                     with col3:
-                        if st.button("❌ Cancel", key="cancel_save_btn"):
+                        if st.button("Cancel", key="cancel_save_btn"):
                             del st.session_state.fetched_companies
                             st.session_state.show_discovery = False
                             st.rerun()
@@ -5062,11 +4605,11 @@ def show_companies_overview():
                      "Manufacturing", "Transportation", "Real Estate", "Education"]
                 )
                 
-                if st.button("🔍 Search Industry", type="primary"):
+                if st.button("Search Industry", type="primary"):
                     companies = discovery_service.search_companies_by_industry(industry)
                     
                     if companies:
-                        st.success(f"✅ Found {len(companies)} {industry} companies")
+                        st.success(f"Found {len(companies)} {industry} companies")
                         
                         # Display companies
                         for company in companies:
@@ -5082,18 +4625,18 @@ def show_companies_overview():
                                     st.write(f"**Employees:** {company.employee_count:,}")
                                     st.write(f"**Revenue:** ${company.revenue/1e9:.1f}B")
                                 
-                                if st.button(f"💾 Save {company.ticker_symbol}", key=f"save_{company.ticker_symbol}"):
+                                if st.button(f"Save {company.ticker_symbol}", key=f"save_{company.ticker_symbol}"):
                                     st.session_state.db.save_company_profile(company)
                                     st.success(f"Saved {company.name}!")
             
             elif discovery_type == "By Ticker":
                 ticker = st.text_input("Enter Ticker Symbol", placeholder="AAPL, MSFT, GOOGL").upper()
                 
-                if ticker and st.button("🔍 Fetch Company", type="primary"):
+                if ticker and st.button("Fetch Company", type="primary"):
                     company = discovery_service.fetch_company_by_ticker(ticker)
                     
                     if company:
-                        st.success(f"✅ Found: {company.name}")
+                        st.success(f"Found: {company.name}")
                         
                         col1, col2 = st.columns(2)
                         with col1:
@@ -5108,7 +4651,7 @@ def show_companies_overview():
                             st.write(f"**Profit Margin:** {company.profit_margin*100:.1f}%")
                             st.write(f"**Beta:** {company.beta:.2f}")
                         
-                        if st.button("💾 Save to Database", type="primary"):
+                        if st.button("Save to Database", type="primary"):
                             st.session_state.db.save_company_profile(company)
                             st.success(f"Saved {company.name}!")
                             st.session_state.show_discovery = False
@@ -5123,7 +4666,7 @@ def show_companies_overview():
                     height=150
                 )
                 
-                if st.button("📥 Bulk Import", type="primary"):
+                if st.button("Bulk Import", type="primary"):
                     # Parse tickers
                     tickers = []
                     for line in tickers_input.replace(',', '\n').split('\n'):
@@ -5133,7 +4676,7 @@ def show_companies_overview():
                     
                     if tickers:
                         imported = discovery_service.bulk_import_companies(tickers)
-                        st.success(f"✅ Imported {imported} / {len(tickers)} companies")
+                        st.success(f"Imported {imported} / {len(tickers)} companies")
                         st.session_state.show_discovery = False
                         st.rerun()
     
@@ -5143,7 +4686,7 @@ def show_companies_overview():
     companies = st.session_state.db.get_all_companies()
     
     if not companies:
-        st.info("📭 No companies in database. Use 'Discover Companies' to get started!")
+        st.info("No companies in database. Use 'Discover Companies' to get started!")
         return
     
     # Statistics
@@ -5163,11 +4706,11 @@ def show_companies_overview():
         st.metric("Industries", len(industries))
     
     # Filters
-    st.markdown("### 🔍 Filter & Search")
+    st.markdown("### Filter & Search")
     col1, col2, col3, col4 = st.columns(4)
     
     with col1:
-        search = st.text_input("🔍 Search", placeholder="Company name or ticker")
+        search = st.text_input("Search", placeholder="Company name or ticker")
     with col2:
         industry_filter = st.multiselect("Industry", 
                                         options=sorted(set(c.get('industry', '') for c in companies if c.get('industry'))))
@@ -5202,7 +4745,7 @@ def show_companies_overview():
     # Display companies in enhanced cards
     for company in filtered:
         with st.expander(
-            f"{'🏢' if not company.get('is_public') else '📈'} "
+            f"{'' if not company.get('is_public') else ''} "
             f"{company.get('ticker_symbol', 'N/A')} - {company.get('name', '')} "
             f"({company.get('industry', 'Unknown')})"
         ):
@@ -5210,18 +4753,18 @@ def show_companies_overview():
             
             with col1:
                 st.markdown("**Company Info**")
-                st.write(f"📍 Location: {company.get('location', 'N/A')}")
-                st.write(f"👥 Employees: {company.get('employee_count', 0):,}")
-                st.write(f"📊 Size: {company.get('size', 'N/A')}")
-                st.write(f"🌐 Website: {company.get('website', 'N/A')}")
+                st.write(f"Location: {company.get('location', 'N/A')}")
+                st.write(f"Employees: {company.get('employee_count', 0):,}")
+                st.write(f"Size: {company.get('size', 'N/A')}")
+                st.write(f"Website: {company.get('website', 'N/A')}")
             
             with col2:
                 st.markdown("**Financial Metrics**")
-                st.write(f"💰 Revenue: ${company.get('revenue', 0)/1e9:.2f}B")
-                st.write(f"📈 Market Cap: ${company.get('market_cap', 0)/1e9:.2f}B")
-                st.write(f"💵 Price: ${company.get('current_price', 0):.2f}")
+                st.write(f"Revenue: ${company.get('revenue', 0)/1e9:.2f}B")
+                st.write(f"Market Cap: ${company.get('market_cap', 0)/1e9:.2f}B")
+                st.write(f"Price: ${company.get('current_price', 0):.2f}")
                 price_change = company.get('price_change_1d', 0)
-                st.write(f"📊 1D Change: {price_change:+.2f}%")
+                st.write(f"1D Change: {price_change:+.2f}%")
             
             with col3:
                 st.markdown("**Valuation**")
@@ -5232,10 +4775,10 @@ def show_companies_overview():
             
             with col4:
                 st.markdown("**Health & Scores**")
-                st.write(f"💪 Health: {company.get('financial_health', 'N/A')}")
-                st.write(f"🌱 Sustainability: {company.get('sustainability_score', 0):.1f}/10")
-                st.write(f"⭐ Reputation: {company.get('reputation_score', 0)*100:.0f}%")
-                st.write(f"📅 Updated: {company.get('last_updated', 'N/A')[:10]}")
+                st.write(f"Health: {company.get('financial_health', 'N/A')}")
+                st.write(f"Sustainability: {company.get('sustainability_score', 0):.1f}/10")
+                st.write(f"Reputation: {company.get('reputation_score', 0)*100:.0f}%")
+                st.write(f"Updated: {company.get('last_updated', 'N/A')[:10]}")
             
             # Description
             if company.get('description'):
@@ -5246,27 +4789,27 @@ def show_companies_overview():
             col1, col2, col3, col4 = st.columns(4)
             
             with col1:
-                if st.button("✏️ Edit", key=f"edit_{company['id']}"):
+                if st.button("Edit", key=f"edit_{company['id']}"):
                     st.session_state.edit_company_id = company['id']
                     st.session_state.current_page = "CompanyManager"
                     st.rerun()
             
             with col2:
-                if st.button("📊 Analyze", key=f"analyze_{company['id']}"):
+                if st.button("Analyze", key=f"analyze_{company['id']}"):
                     st.session_state.selected_companies = [company['id']]
                     st.session_state.current_page = "PartnershipWizard"
                     st.rerun()
             
             with col3:
-                if company.get('ticker_symbol') and st.button("🔄 Refresh Data", key=f"refresh_{company['id']}"):
+                if company.get('ticker_symbol') and st.button("Refresh Data", key=f"refresh_{company['id']}"):
                     discovery = CompanyDiscoveryService()
                     updated = discovery.fetch_company_by_ticker(company['ticker_symbol'], save_to_db=True)
                     if updated:
-                        st.success("✅ Data refreshed!")
+                        st.success("Data refreshed!")
                         st.rerun()
             
             with col4:
-                if st.button("🗑️ Delete", key=f"delete_{company['id']}"):
+                if st.button("Delete", key=f"delete_{company['id']}"):
                     if st.checkbox(f"Confirm delete {company.get('name')}", key=f"confirm_{company['id']}"):
                         conn = st.session_state.db.get_connection()
                         cursor = conn.cursor()
@@ -5278,7 +4821,7 @@ def show_companies_overview():
 
 def show_partnership_wizard():
     """Streamlined partnership wizard with existing companies"""
-    st.title("🎯 Partnership Analysis Wizard")
+    st.title("Partnership Analysis Wizard")
     
     # Progress bar
     progress = st.session_state.wizard_step / 5
@@ -5292,7 +4835,7 @@ def show_partnership_wizard():
             if i == st.session_state.wizard_step:
                 st.success(f"**{i}. {step}**")
             elif i < st.session_state.wizard_step:
-                st.info(f"{i}. {step} ✓")
+                st.info(f"{i}. {step} ")
             else:
                 st.text(f"{i}. {step}")
     
@@ -5488,17 +5031,17 @@ def show_partnership_wizard():
         col1, col2, col3 = st.columns(3)
         
         with col1:
-            if st.button("🤖 Run AutoGen Analysis", width="stretch"):
+            if st.button("Run AutoGen Analysis", width="stretch"):
                 st.session_state.current_page = "AutoGen"
                 st.rerun()
         
         with col2:
-            if st.button("🌱 Sustainability Check", width="stretch"):
+            if st.button("Sustainability Check", width="stretch"):
                 st.session_state.current_page = "Sustainability"
                 st.rerun()
         
         with col3:
-            if st.button("📜 Create Contract", width="stretch"):
+            if st.button("Create Contract", width="stretch"):
                 st.session_state.current_page = "Contracts"
                 st.rerun()
         
@@ -5510,12 +5053,12 @@ def show_partnership_wizard():
                 st.session_state.wizard_step = 4
                 st.rerun()
         with col2:
-            if st.button("🏠 Start New Analysis"):
+            if st.button("Start New Analysis"):
                 st.session_state.wizard_step = 1
                 st.session_state.wizard_data = {}
                 st.rerun()
         with col3:
-            if st.button("💾 Save Partnership", type="primary"):
+            if st.button("Save Partnership", type="primary"):
                 # ACTUALLY SAVE TO DATABASE
                 conn = st.session_state.db.get_connection()
                 cursor = conn.cursor()
@@ -5578,7 +5121,7 @@ def show_partnership_wizard():
                     partnership_id = cursor.lastrowid
                     conn.close()
                     
-                    st.success(f"✅ Partnership saved successfully! (ID: {partnership_id})")
+                    st.success(f"Partnership saved successfully! (ID: {partnership_id})")
                     st.balloons()
                     
                     # Add option to view the partnership
@@ -5592,7 +5135,7 @@ def show_partnership_wizard():
 
 def show_autogen_analysis():
     """AutoGen multi-agent analysis with mode selection"""
-    st.title("🤖 AI Partnership Analysis")
+    st.title("AI Partnership Analysis")
     
     # Mode selector
     col1, col2 = st.columns([3, 1])
@@ -5616,7 +5159,7 @@ def show_autogen_analysis():
                           placeholder="Describe the opportunity...",
                           height=100)
     
-    if st.button("🚀 Start Analysis", type="primary", disabled=not (company1_id and company2_id)):
+    if st.button("Start Analysis", type="primary", disabled=not (company1_id and company2_id)):
         company1 = st.session_state.db.get_company_profile(company1_id)
         company2 = st.session_state.db.get_company_profile(company2_id)
         
@@ -5640,7 +5183,7 @@ def show_autogen_analysis():
                     if "fallback_analysis" in result:
                         st.json(result['fallback_analysis'])
                 else:
-                    st.success(f"✅ {result.get('analysis_type', 'Analysis')} Complete!")
+                    st.success(f"{result.get('analysis_type', 'Analysis')} Complete!")
                     
                     # Display sections
                     analyses = result.get('department_analyses', {})
@@ -5652,7 +5195,7 @@ def show_autogen_analysis():
                     # Highlight decision
                     if result.get('final_decision'):
                         st.markdown("---")
-                        st.subheader("🎯 Recommendation")
+                        st.subheader("Recommendation")
                         decision = result['final_decision']
                         if 'APPROVE' in decision.upper():
                             st.success(decision)
@@ -5660,7 +5203,7 @@ def show_autogen_analysis():
                             st.warning(decision)
                     
                     # Save button
-                    if st.button("💾 Save Analysis"):
+                    if st.button("Save Analysis"):
                         conn = st.session_state.db.get_connection()
                         cursor = conn.cursor()
                         cursor.execute("""
@@ -5678,7 +5221,7 @@ def show_autogen_analysis():
 
 def show_ai_predictions():
     """Enhanced AI predictions with existing companies"""
-    st.title("🔬 AI Partnership Predictions & Simulations")
+    st.title("AI Partnership Predictions & Simulations")
     
     # Company selection
     col1, col2 = st.columns(2)
@@ -5700,7 +5243,7 @@ def show_ai_predictions():
         partnership_value = st.number_input("Estimated Partnership Value ($)", 
                                           min_value=0, value=1000000)
         
-        if st.button("🔍 Generate Predictions", type="primary"):
+        if st.button("Generate Predictions", type="primary"):
             # Prepare data
             data = {
                 'primary_company_revenue': company1.revenue,
@@ -5727,7 +5270,7 @@ def show_ai_predictions():
             # Monte Carlo simulation
             mc_results = st.session_state.monte_carlo.simulate_roi(roi)
             
-            st.success("✅ Prediction Complete!")
+            st.success("Prediction Complete!")
             
             col1, col2, col3 = st.columns(3)
             with col1:
@@ -5773,14 +5316,14 @@ def show_ai_predictions():
 
 def show_sustainability():
     """Sustainability analysis with existing companies"""
-    st.title("🌱 Sustainability (ESG) Analysis")
+    st.title("Sustainability (ESG) Analysis")
     
     analysis_type = st.radio("Analysis Type", ["Single Company", "Partnership"], horizontal=True)
     
     if analysis_type == "Single Company":
         company_id = show_company_selector(key_prefix="sus_single")
         
-        if company_id and st.button("🌱 Analyze Sustainability", type="primary"):
+        if company_id and st.button("Analyze Sustainability", type="primary"):
             company = st.session_state.db.get_company_profile(company_id)
             data = company.to_dict()
             
@@ -5788,7 +5331,7 @@ def show_sustainability():
                 results = st.session_state.sustainability_system.run_analysis(data)
                 report = st.session_state.sustainability_system.generate_report()
                 
-                st.success("✅ Analysis Complete!")
+                st.success("Analysis Complete!")
                 
                 # Overall score
                 col1, col2, col3 = st.columns(3)
@@ -5812,17 +5355,17 @@ def show_sustainability():
                 # Strengths and improvements
                 col1, col2 = st.columns(2)
                 with col1:
-                    st.subheader("✅ Strengths")
+                    st.subheader("Strengths")
                     for strength in report['strengths']:
                         st.write(f"• {strength}")
                 
                 with col2:
-                    st.subheader("📈 Areas for Improvement")
+                    st.subheader("Areas for Improvement")
                     for improvement in report['improvements']:
                         st.write(f"• {improvement}")
                 
                 # Recommendations
-                st.subheader("📋 Recommendations")
+                st.subheader("Recommendations")
                 for rec in report['recommendations']:
                     st.info(rec)
     
@@ -5834,7 +5377,7 @@ def show_sustainability():
             exclude = [company1_id] if company1_id else None
             company2_id = show_company_selector(key_prefix="sus_p2", exclude_ids=exclude)
         
-        if company1_id and company2_id and st.button("🌱 Analyze Partnership Sustainability", type="primary"):
+        if company1_id and company2_id and st.button("Analyze Partnership Sustainability", type="primary"):
             company1 = st.session_state.db.get_company_profile(company1_id)
             company2 = st.session_state.db.get_company_profile(company2_id)
             
@@ -5847,7 +5390,7 @@ def show_sustainability():
                 results = st.session_state.sustainability_system.run_analysis(data, 'partnership')
                 report = st.session_state.sustainability_system.generate_report()
                 
-                st.success("✅ Partnership Sustainability Analysis Complete!")
+                st.success("Partnership Sustainability Analysis Complete!")
                 
                 # Combined metrics
                 avg_score = (company1.sustainability_score + company2.sustainability_score) / 2
@@ -5868,7 +5411,7 @@ def show_sustainability():
 
 def show_partnerships():
     """Partnership management view - ENHANCED VERSION"""
-    st.title("🤝 Active Partnerships")
+    st.title("Active Partnerships")
     
     conn = st.session_state.db.get_connection()
     
@@ -5888,7 +5431,7 @@ def show_partnerships():
     
     if len(partnerships_df) == 0:
         st.info("No partnerships created yet.")
-        if st.button("🎯 Create First Partnership"):
+        if st.button("Create First Partnership"):
             st.session_state.current_page = "PartnershipWizard"
             st.rerun()
     else:
@@ -5939,12 +5482,12 @@ def show_partnerships():
         for idx, partnership in filtered_df.iterrows():
             # Create a colored header based on status
             status_colors = {
-                'active': '🟢',
-                'proposed': '🟡',
-                'completed': '✅',
-                'cancelled': '🔴'
+                'active': '',
+                'proposed': '',
+                'completed': '',
+                'cancelled': ''
             }
-            status_icon = status_colors.get(partnership.get('status', 'proposed'), '⚪')
+            status_icon = status_colors.get(partnership.get('status', 'proposed'), '')
             
             with st.expander(f"{status_icon} {partnership.get('company1_name', 'Unknown')} × {partnership.get('company2_name', 'Unknown')} - {partnership.get('type', 'Partnership')}"):
                 # Main info in columns
@@ -5952,38 +5495,38 @@ def show_partnerships():
                 
                 with col1:
                     st.markdown("**Partnership Details**")
-                    st.write(f"📋 ID: #{partnership.get('id', 'N/A')}")
-                    st.write(f"🏢 Companies: {partnership.get('company1_name', 'Unknown')} × {partnership.get('company2_name', 'Unknown')}")
-                    st.write(f"📊 Type: {partnership.get('type', 'N/A')}")
-                    st.write(f"🔄 Status: **{partnership.get('status', 'N/A').upper()}**")
-                    st.write(f"💰 Value: ${partnership.get('estimated_value', 0):,.0f}")
+                    st.write(f"ID: #{partnership.get('id', 'N/A')}")
+                    st.write(f"Companies: {partnership.get('company1_name', 'Unknown')} × {partnership.get('company2_name', 'Unknown')}")
+                    st.write(f"Type: {partnership.get('type', 'N/A')}")
+                    st.write(f"Status: **{partnership.get('status', 'N/A').upper()}**")
+                    st.write(f"Value: ${partnership.get('estimated_value', 0):,.0f}")
                 
                 with col2:
                     st.markdown("**Performance Metrics**")
                     success_prob = partnership.get('success_probability', 0)
-                    st.write(f"✅ Success Probability: {success_prob*100:.1f}%")
+                    st.write(f"Success Probability: {success_prob*100:.1f}%")
                     
                     roi = partnership.get('roi_forecast', 0)
-                    st.write(f"📈 ROI Forecast: {roi*100:.0f}%")
+                    st.write(f"ROI Forecast: {roi*100:.0f}%")
                     
                     risk = partnership.get('risk_score', 0)
                     risk_level = "Low" if risk < 0.3 else "Medium" if risk < 0.7 else "High"
-                    st.write(f"⚠️ Risk Level: {risk_level} ({risk:.2f})")
+                    st.write(f"Risk Level: {risk_level} ({risk:.2f})")
                     
                     sustainability = partnership.get('sustainability_score', 0)
-                    st.write(f"🌱 Sustainability: {sustainability:.1f}/10")
+                    st.write(f"Sustainability: {sustainability:.1f}/10")
                 
                 with col3:
                     st.markdown("**Timeline**")
                     if partnership.get('start_date'):
                         start_date = pd.to_datetime(partnership['start_date']).strftime('%Y-%m-%d')
-                        st.write(f"📅 Start: {start_date}")
+                        st.write(f"Start: {start_date}")
                     if partnership.get('end_date'):
                         end_date = pd.to_datetime(partnership['end_date']).strftime('%Y-%m-%d')
-                        st.write(f"📅 End: {end_date}")
+                        st.write(f"End: {end_date}")
                     
                     created = pd.to_datetime(partnership.get('created_at', datetime.now())).strftime('%Y-%m-%d')
-                    st.write(f"🕐 Created: {created}")
+                    st.write(f"Created: {created}")
                 
                 # Objectives and value proposition
                 if partnership.get('objectives'):
@@ -5999,21 +5542,21 @@ def show_partnerships():
                 col1, col2, col3, col4 = st.columns(4)
                 
                 with col1:
-                    if st.button("📜 Create Contract", key=f"contract_{partnership['id']}"):
+                    if st.button("Create Contract", key=f"contract_{partnership['id']}"):
                         st.session_state.selected_partnership_id = partnership['id']
                         st.session_state.current_page = "Contracts"
                         st.rerun()
                 
                 with col2:
-                    if st.button("📊 View Analytics", key=f"analytics_{partnership['id']}"):
+                    if st.button("View Analytics", key=f"analytics_{partnership['id']}"):
                         st.info("Analytics view coming soon...")
                 
                 with col3:
-                    if st.button("✏️ Edit", key=f"edit_{partnership['id']}"):
+                    if st.button("Edit", key=f"edit_{partnership['id']}"):
                         st.info("Edit functionality coming soon...")
                 
                 with col4:
-                    if st.button("🗑️ Delete", key=f"delete_{partnership['id']}"):
+                    if st.button("Delete", key=f"delete_{partnership['id']}"):
                         if st.checkbox("Confirm delete", key=f"confirm_del_{partnership['id']}"):
                             cursor = conn.cursor()
                             cursor.execute("DELETE FROM partnerships WHERE id=?", (partnership['id'],))
@@ -6025,13 +5568,13 @@ def show_partnerships():
     
     # Add new partnership button
     st.markdown("---")
-    if st.button("➕ Create New Partnership", type="primary"):
+    if st.button("Create New Partnership", type="primary"):
         st.session_state.current_page = "PartnershipWizard"
         st.rerun()
 
 def show_contracts():
     """Contract management interface"""
-    st.title("📜 Smart Contract Management")
+    st.title("Smart Contract Management")
     
     tab1, tab2, tab3 = st.tabs(["Create Contract", "Sign Contract", "View Contracts"])
     
@@ -6124,7 +5667,7 @@ def show_contracts():
                           None, None, None, None, contract.contract_hash, None))
                     conn.commit()
                     
-                    st.success(f"✅ Contract created successfully! ID: {contract_id}")
+                    st.success(f"Contract created successfully! ID: {contract_id}")
         else:
             st.info("No partnerships available. Create a partnership first.")
         
@@ -6182,9 +5725,9 @@ def show_contracts():
                             WHERE contract_id=?
                         """, (block.index, contract_id))
                         conn.commit()
-                        st.success("✅ Contract signed and added to blockchain!")
+                        st.success("Contract signed and added to blockchain!")
                     else:
-                        st.success("✅ Signature recorded. Waiting for other party.")
+                        st.success("Signature recorded. Waiting for other party.")
             else:
                 st.error("Contract not found")
             
@@ -6216,7 +5759,7 @@ def show_contracts():
 
 def show_blockchain():
     """Blockchain explorer interface"""
-    st.title("⛓️ Blockchain Explorer")
+    st.title("Blockchain Explorer")
     
     blockchain = st.session_state.blockchain
     
@@ -6225,12 +5768,12 @@ def show_blockchain():
     with col1:
         st.metric("Total Blocks", len(blockchain.chain))
     with col2:
-        st.metric("Chain Valid", "✅ Yes" if blockchain.is_chain_valid() else "❌ No")
+        st.metric("Chain Valid", "Yes" if blockchain.is_chain_valid() else "No")
     with col3:
         st.metric("Difficulty", blockchain.difficulty)
     
     # Block explorer
-    st.subheader("📦 Blocks")
+    st.subheader("Blocks")
     
     # Display blocks in reverse order (newest first)
     for block in reversed(blockchain.chain):
@@ -6251,13 +5794,13 @@ def show_blockchain():
             if st.button(f"Verify Block #{block.index}", key=f"verify_{block.index}"):
                 calculated_hash = block.calculate_hash()
                 if calculated_hash == block.hash:
-                    st.success("✅ Block is valid!")
+                    st.success("Block is valid!")
                 else:
-                    st.error("❌ Block integrity compromised!")
+                    st.error("Block integrity compromised!")
 
 def show_portfolio_manager():
     """Enhanced Portfolio management with advanced financial analytics"""
-    st.title("📊 Portfolio Manager & Financial Analytics")
+    st.title("Portfolio Manager & Financial Analytics")
     
     # Initialize systems
     pm = PortfolioManager(st.session_state.db)
@@ -6277,13 +5820,13 @@ def show_portfolio_manager():
     
     # Main tabs
     tabs = st.tabs([
-        "📁 Portfolios", 
-        "➕ Create New", 
-        "📊 Analytics", 
-        "⚖️ Rebalancing",
-        "🧠 AI Insights",
-        "📈 Market Sentiment",
-        "🔍 Opportunities"
+        "Portfolios", 
+        "Create New", 
+        "Analytics", 
+        "Rebalancing",
+        "AI Insights",
+        "Market Sentiment",
+        "Opportunities"
     ])
     
     # TAB 1: Portfolios
@@ -6291,7 +5834,7 @@ def show_portfolio_manager():
         st.subheader("Your Portfolios")
         
         if len(portfolios_df) == 0:
-            st.info("💼 No portfolios yet. Create your first portfolio to get started!")
+            st.info("No portfolios yet. Create your first portfolio to get started!")
             st.markdown("""
             **Why create a portfolio?**
             - Track your investments in one place
@@ -6301,7 +5844,7 @@ def show_portfolio_manager():
             """)
         else:
             for _, portfolio in portfolios_df.iterrows():
-                with st.expander(f"💼 {portfolio['name']} - ${portfolio['total_value']:,.2f}", expanded=False):
+                with st.expander(f"{portfolio['name']} - ${portfolio['total_value']:,.2f}", expanded=False):
                     col1, col2, col3 = st.columns(3)
                     
                     with col1:
@@ -6322,29 +5865,29 @@ def show_portfolio_manager():
                     col_a1, col_a2, col_a3, col_a4 = st.columns(4)
                     
                     with col_a1:
-                        if st.button("➕ Add Holding", key=f"add_{portfolio['id']}"):
+                        if st.button("Add Holding", key=f"add_{portfolio['id']}"):
                             st.session_state.add_holding_portfolio_id = portfolio['id']
                             st.rerun()
                     
                     with col_a2:
-                        if st.button("🔄 Update Prices", key=f"update_{portfolio['id']}"):
+                        if st.button("Update Prices", key=f"update_{portfolio['id']}"):
                             with st.spinner("Updating prices..."):
                                 try:
                                     pm.update_prices(portfolio['id'])
-                                    st.success("✅ Prices updated!")
+                                    st.success("Prices updated!")
                                     time.sleep(1)
                                     st.rerun()
                                 except Exception as e:
                                     st.error(f"Failed to update: {e}")
                     
                     with col_a3:
-                        if st.button("📊 View Analytics", key=f"analytics_{portfolio['id']}"):
+                        if st.button("View Analytics", key=f"analytics_{portfolio['id']}"):
                             st.session_state.selected_portfolio_id = portfolio['id']
                             st.session_state.selected_tab = 2  # Analytics tab
                             st.rerun()
                     
                     with col_a4:
-                        if st.button("🗑️ Delete", key=f"del_{portfolio['id']}"):
+                        if st.button("Delete", key=f"del_{portfolio['id']}"):
                             if st.checkbox(f"Confirm delete", key=f"confirm_{portfolio['id']}"):
                                 try:
                                     conn = st.session_state.db.get_connection()
@@ -6363,7 +5906,7 @@ def show_portfolio_manager():
                     holdings = pm.get_portfolio_holdings(portfolio['id'])
                     
                     if holdings:
-                        st.markdown("#### 📋 Holdings")
+                        st.markdown("#### Holdings")
                         
                         holdings_data = []
                         for h in holdings:
@@ -6383,7 +5926,7 @@ def show_portfolio_manager():
                         # Performance metrics
                         perf = pm.calculate_performance(portfolio['id'])
                         
-                        st.markdown("#### 📈 Performance Metrics")
+                        st.markdown("#### Performance Metrics")
                         col1, col2, col3, col4 = st.columns(4)
                         
                         with col1:
@@ -6428,7 +5971,7 @@ def show_portfolio_manager():
                             )
                             st.plotly_chart(fig_sector, use_container_width=True)
                     else:
-                        st.info("📭 No holdings in this portfolio. Click 'Add Holding' to start.")
+                        st.info("No holdings in this portfolio. Click 'Add Holding' to start.")
     
     # TAB 2: Create New Portfolio
     with tabs[1]:
@@ -6481,16 +6024,16 @@ def show_portfolio_manager():
                 
                 try:
                     portfolio_id = pm.create_portfolio(portfolio)
-                    st.success(f"✅ Portfolio '{name}' created successfully! ID: {portfolio_id}")
+                    st.success(f"Portfolio '{name}' created successfully! ID: {portfolio_id}")
                     st.balloons()
                     time.sleep(2)
                     st.rerun()
                 except Exception as e:
-                    st.error(f"❌ Failed to create portfolio: {e}")
+                    st.error(f"Failed to create portfolio: {e}")
     
     # TAB 3: Analytics
     with tabs[2]:
-        st.subheader("📊 Portfolio Analytics & Performance")
+        st.subheader("Portfolio Analytics & Performance")
         
         if len(portfolios_df) > 0:
             selected_portfolio = st.selectbox(
@@ -6508,7 +6051,7 @@ def show_portfolio_manager():
                 # Performance Overview
                 perf = pm.calculate_performance(portfolio_id)
                 
-                st.markdown("### 📈 Performance Overview")
+                st.markdown("### Performance Overview")
                 col1, col2, col3, col4 = st.columns(4)
                 
                 with col1:
@@ -6564,7 +6107,7 @@ def show_portfolio_manager():
                         st.plotly_chart(fig_contrib, use_container_width=True)
                 
                 # Position breakdown
-                st.markdown("### 📋 Position Analysis")
+                st.markdown("### Position Analysis")
                 
                 position_data = []
                 for h in holdings:
@@ -6596,13 +6139,13 @@ def show_portfolio_manager():
                 st.dataframe(display_df, use_container_width=True, height=400)
                 
             else:
-                st.info("📭 No holdings to analyze. Add holdings to see analytics.")
+                st.info("No holdings to analyze. Add holdings to see analytics.")
         else:
-            st.info("📭 Create a portfolio first to see analytics.")
+            st.info("Create a portfolio first to see analytics.")
     
     # TAB 4: Rebalancing
     with tabs[3]:
-        st.subheader("⚖️ Portfolio Rebalancing")
+        st.subheader("Portfolio Rebalancing")
         
         if len(portfolios_df) > 0:
             selected_portfolio = st.selectbox(
@@ -6613,17 +6156,17 @@ def show_portfolio_manager():
             
             portfolio_id = portfolios_df[portfolios_df['name'] == selected_portfolio]['id'].values[0]
             
-            if st.button("🔄 Generate Rebalancing Plan", type="primary"):
+            if st.button("Generate Rebalancing Plan", type="primary"):
                 with st.spinner("Analyzing portfolio and generating recommendations..."):
                     rebal_plan = pm.generate_rebalancing_plan(portfolio_id)
                 
                 if rebal_plan['needs_rebalancing']:
-                    st.warning(f"⚠️ Portfolio needs rebalancing! Total value: ${rebal_plan['total_value']:,.2f}")
+                    st.warning(f"Portfolio needs rebalancing! Total value: ${rebal_plan['total_value']:,.2f}")
                     
-                    st.markdown("### 📋 Recommended Actions")
+                    st.markdown("### Recommended Actions")
                     
                     for i, action in enumerate(rebal_plan['actions'], 1):
-                        color = "🔴" if action['action'] == 'SELL' else "🟢"
+                        color = "" if action['action'] == 'SELL' else ""
                         
                         with st.container():
                             st.markdown(f"""
@@ -6638,7 +6181,7 @@ def show_portfolio_manager():
                     
                     # Summary
                     st.markdown("---")
-                    st.markdown("### 📊 Rebalancing Summary")
+                    st.markdown("### Rebalancing Summary")
                     
                     total_to_sell = sum(a['amount'] for a in rebal_plan['actions'] if a['action'] == 'SELL')
                     total_to_buy = sum(a['amount'] for a in rebal_plan['actions'] if a['action'] == 'BUY')
@@ -6653,17 +6196,17 @@ def show_portfolio_manager():
                         st.metric("Net Cash Flow", f"${(total_to_sell - total_to_buy):,.2f}")
                     
                 else:
-                    st.success("✅ Portfolio is well-balanced! No rebalancing needed.")
+                    st.success("Portfolio is well-balanced! No rebalancing needed.")
                     st.info("All positions are within 5% of their target weights.")
         else:
-            st.info("📭 Create a portfolio with holdings to see rebalancing recommendations.")
+            st.info("Create a portfolio with holdings to see rebalancing recommendations.")
     
     # TAB 5: AI Insights
     with tabs[4]:
-        st.subheader("🧠 AI-Powered Portfolio Insights")
+        st.subheader("AI-Powered Portfolio Insights")
         
         if not ai_available:
-            st.warning("⚠️ AI Insights not available")
+            st.warning("AI Insights not available")
             st.info("""
             **To enable AI insights:**
             1. Add your Gemini API key to `.env` file:
@@ -6692,9 +6235,9 @@ def show_portfolio_manager():
                             "Analysis Type",
                             ["comprehensive", "risk", "market_intelligence"],
                             format_func=lambda x: {
-                                'comprehensive': '📊 Comprehensive Analysis',
-                                'risk': '⚠️ Risk Assessment',
-                                'market_intelligence': '📈 Market Intelligence'
+                                'comprehensive': 'Comprehensive Analysis',
+                                'risk': 'Risk Assessment',
+                                'market_intelligence': 'Market Intelligence'
                             }[x]
                         )
                     
@@ -6704,13 +6247,13 @@ def show_portfolio_manager():
                             ["1 Week", "1 Month", "3 Months", "1 Year"]
                         )
                     
-                    if st.button("🚀 Generate AI Analysis", type="primary", use_container_width=True):
-                        with st.spinner("🧠 AI analyzing your portfolio... This may take 30-60 seconds..."):
+                    if st.button("Generate AI Analysis", type="primary", use_container_width=True):
+                        with st.spinner("AI analyzing your portfolio... This may take 30-60 seconds..."):
                             companies = st.session_state.db.get_all_companies()
                             result = fin_ai.analyze_portfolio(portfolio_id, holdings, companies, analysis_type)
                             
                             if result.get('success'):
-                                st.success("✅ AI Analysis Complete!")
+                                st.success("AI Analysis Complete!")
                                 
                                 # Display metrics
                                 metrics = result['metrics']
@@ -6727,25 +6270,25 @@ def show_portfolio_manager():
                                 
                                 # Display AI analysis
                                 st.markdown("---")
-                                st.markdown("### 💡 AI Insights")
+                                st.markdown("### AI Insights")
                                 
                                 st.markdown(f"""
-                                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-                                            padding: 2rem; border-radius: 15px; color: white;">
+                                <div style="background: #5E1529; border: 1px solid #D4AF37; 
+                                            padding: 2rem; border-radius: 15px; color: #E8C36A;">
                                     {result['analysis'].replace('*', '').replace('#', '')}
                                 </div>
                                 """, unsafe_allow_html=True)
                                 
                             else:
-                                st.error(f"❌ Analysis failed: {result.get('error', 'Unknown error')}")
+                                st.error(f"Analysis failed: {result.get('error', 'Unknown error')}")
                 else:
-                    st.info("📭 No holdings to analyze. Add holdings first.")
+                    st.info("No holdings to analyze. Add holdings first.")
             else:
-                st.info("📭 Create a portfolio with holdings to get AI insights.")
+                st.info("Create a portfolio with holdings to get AI insights.")
     
     # TAB 6: Market Sentiment
     with tabs[5]:
-        st.subheader("📊 Market Sentiment Analysis")
+        st.subheader("Market Sentiment Analysis")
         
         if len(portfolios_df) > 0:
             selected_portfolio = st.selectbox(
@@ -6758,13 +6301,13 @@ def show_portfolio_manager():
             holdings = pm.get_portfolio_holdings(portfolio_id)
             
             if holdings:
-                if st.button("🔄 Calculate Market Sentiment", type="primary"):
+                if st.button("Calculate Market Sentiment", type="primary"):
                     with st.spinner("Analyzing market sentiment across your holdings..."):
                         sentiment_analyzer = MarketSentimentAnalyzer()
                         tickers = [h.ticker_symbol for h in holdings]
                         sentiment_data = sentiment_analyzer.calculate_market_sentiment(tickers)
                     
-                    st.success("✅ Sentiment analysis complete!")
+                    st.success("Sentiment analysis complete!")
                     
                     # Display sentiment indicators
                     col1, col2, col3, col4 = st.columns(4)
@@ -6800,26 +6343,26 @@ def show_portfolio_manager():
                     st.plotly_chart(fig, use_container_width=True)
                     
                     # Interpretation
-                    st.markdown("### 📖 Sentiment Interpretation")
+                    st.markdown("### Sentiment Interpretation")
                     
                     avg_sentiment = sum(v['score'] for v in sentiment_data.values()) / len(sentiment_data)
                     
                     if avg_sentiment >= 70:
-                        interpretation = "🟢 **Strong Market Conditions** - Favorable environment for growth positions"
+                        interpretation = "**Strong Market Conditions** - Favorable environment for growth positions"
                     elif avg_sentiment >= 50:
-                        interpretation = "🟡 **Neutral Market** - Balanced risk/reward environment"
+                        interpretation = "**Neutral Market** - Balanced risk/reward environment"
                     else:
-                        interpretation = "🔴 **Weak Market Conditions** - Consider defensive positioning"
+                        interpretation = "**Weak Market Conditions** - Consider defensive positioning"
                     
                     st.info(interpretation)
             else:
-                st.info("📭 Add holdings to analyze market sentiment.")
+                st.info("Add holdings to analyze market sentiment.")
         else:
-            st.info("📭 Create a portfolio first.")
+            st.info("Create a portfolio first.")
     
     # TAB 7: Opportunities
     with tabs[6]:
-        st.subheader("🔍 Investment Opportunities")
+        st.subheader("Investment Opportunities")
         
         if len(portfolios_df) > 0:
             selected_portfolio = st.selectbox(
@@ -6832,17 +6375,17 @@ def show_portfolio_manager():
             holdings = pm.get_portfolio_holdings(portfolio_id)
             
             if holdings:
-                if st.button("🔍 Scan for Opportunities", type="primary"):
+                if st.button("Scan for Opportunities", type="primary"):
                     with st.spinner("Scanning market for opportunities..."):
                         scanner = OpportunityScanner()
                         all_companies = st.session_state.db.get_all_companies()
                         opportunities = scanner.scan_opportunities(holdings, all_companies)
                     
-                    st.success("✅ Opportunity scan complete!")
+                    st.success("Opportunity scan complete!")
                     
                     # Momentum Plays
                     if opportunities['momentum_plays']:
-                        st.markdown("### 🚀 Momentum Plays")
+                        st.markdown("### Momentum Plays")
                         for opp in opportunities['momentum_plays']:
                             st.markdown(f"""
                             <div style="background: rgba(0,255,0,0.1); padding: 1rem; 
@@ -6854,27 +6397,27 @@ def show_portfolio_manager():
                     
                     # Value Opportunities
                     if opportunities['value_opportunities']:
-                        st.markdown("### 💎 Value Opportunities")
+                        st.markdown("### Value Opportunities")
                         value_df = pd.DataFrame(opportunities['value_opportunities'])
                         st.dataframe(value_df, use_container_width=True)
                     
                     # Diversification Needs
                     if opportunities['diversification_needs']:
-                        st.markdown("### 🎯 Diversification Recommendations")
+                        st.markdown("### Diversification Recommendations")
                         for need in opportunities['diversification_needs']:
                             st.warning(f"**{need['issue']}**: {need['recommendation']}")
                     
                     if not any(opportunities.values()):
                         st.info("No specific opportunities identified at this time. Portfolio appears well-positioned.")
             else:
-                st.info("📭 Add holdings to scan for opportunities.")
+                st.info("Add holdings to scan for opportunities.")
         else:
-            st.info("📭 Create a portfolio first.")
+            st.info("Create a portfolio first.")
     
     # Add Holding Dialog
     if 'add_holding_portfolio_id' in st.session_state and st.session_state.add_holding_portfolio_id:
         st.markdown("---")
-        st.subheader("➕ Add New Holding")
+        st.subheader("Add New Holding")
         
         portfolio_id = st.session_state.add_holding_portfolio_id
         
@@ -6891,7 +6434,7 @@ def show_portfolio_manager():
                 }
                 
                 if not company_options:
-                    st.warning("⚠️ No public companies with ticker symbols found.")
+                    st.warning("No public companies with ticker symbols found.")
                     st.info("Import companies with tickers using 'Discover Companies' feature first.")
                     st.form_submit_button("Cancel", on_click=lambda: st.session_state.pop('add_holding_portfolio_id'))
                 else:
@@ -6912,7 +6455,7 @@ def show_portfolio_manager():
                     data = market_data.get_stock_data(ticker, period='1d')
                     if data and 'hist' in data and len(data['hist']) > 0:
                         current_price = float(data['hist']['Close'].iloc[-1])
-                        st.success(f"📊 Current Price: ${current_price:.2f}")
+                        st.success(f"Current Price: ${current_price:.2f}")
                     else:
                         current_price = average_cost
                         st.info(f"Using average cost as current price: ${current_price:.2f}")
@@ -6945,7 +6488,7 @@ def show_portfolio_manager():
                 
                 try:
                     holding_id = pm.add_holding(holding)
-                    st.success(f"✅ Added {shares} shares of {ticker}!")
+                    st.success(f"Added {shares} shares of {ticker}!")
                     del st.session_state.add_holding_portfolio_id
                     time.sleep(1)
                     st.rerun()
@@ -6958,7 +6501,7 @@ def show_rag_status_banner():
     """Show RAG system status banner"""
     if not RAG_AVAILABLE:
         st.warning("""
-        ⚠️ **RAG System Not Available**
+        **RAG System Not Available**
         
         The Advanced RAG system requires additional dependencies. To enable:
 ```bash

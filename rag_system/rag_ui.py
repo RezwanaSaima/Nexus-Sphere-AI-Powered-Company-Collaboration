@@ -18,12 +18,12 @@ from .advanced_rag import AdvancedRAGSystem
 def show_advanced_rag_system():
     """Main UI for Advanced RAG System"""
     
-    st.title("🧠 Advanced RAG Knowledge Base")
+    st.title("Advanced RAG Knowledge Base")
     if 'vector_store_type' not in st.session_state:
         st.session_state.vector_store_type = 'chroma'
     # Initialize RAG system
     if 'advanced_rag' not in st.session_state:
-        with st.spinner("🔄 Initializing Advanced RAG System..."):
+        with st.spinner("Initializing Advanced RAG System..."):
             try:
                 vector_store_type = st.session_state.vector_store_type
                 st.session_state.advanced_rag = AdvancedRAGSystem(
@@ -32,11 +32,11 @@ def show_advanced_rag_system():
                     vector_store_type=vector_store_type,  # "chroma" or "faiss"
                     persist_directory=os.path.join(os.getenv("DATA_DIR", "."), f"{vector_store_type}_data")
                 )
-                st.success(f"✅ RAG System initialized with {vector_store_type.upper()}!")
-                st.info(f"📁 Data stored in: `{vector_store_type}_data/`")
+                st.success(f"RAG System initialized with {vector_store_type.upper()}!")
+                st.info(f"Data stored in: `{vector_store_type}_data/`")
                 
             except Exception as e:
-                st.error(f"❌ Failed to initialize RAG system: {e}")
+                st.error(f"Failed to initialize RAG system: {e}")
                 st.info("Check the terminal log for details.")
                 return
     
@@ -44,11 +44,11 @@ def show_advanced_rag_system():
     
     # Main tabs
     tabs = st.tabs([
-        "💬 Query",
-        "📥 Ingest Data",
-        "📊 Statistics",
-        "🔍 Advanced Search",
-        "⚙️ Settings"
+        "Query",
+        "Ingest Data",
+        "Statistics",
+        "Advanced Search",
+        "Settings"
     ])
     
     # ========================================================================
@@ -90,10 +90,10 @@ def show_advanced_rag_system():
 def show_query_interface(rag: AdvancedRAGSystem):
     """Query interface with chat-like experience"""
     
-    st.subheader("💬 Query Knowledge Base")
+    st.subheader("Query Knowledge Base")
     
     # Example questions
-    with st.expander("📝 Example Questions", expanded=False):
+    with st.expander("Example Questions", expanded=False):
         st.markdown("""
         **Financial Analysis:**
         - "What were Apple's main risk factors in their last 10-K filing?"
@@ -116,10 +116,10 @@ def show_query_interface(rag: AdvancedRAGSystem):
         # Quick example buttons
         col1, col2 = st.columns(2)
         with col1:
-            if st.button("📊 Revenue Trends", key="ex1"):
+            if st.button("Revenue Trends", key="ex1"):
                 st.session_state.rag_query = "What are the revenue growth trends in the technology sector?"
         with col2:
-            if st.button("⚠️ Risk Factors", key="ex2"):
+            if st.button("Risk Factors", key="ex2"):
                 st.session_state.rag_query = "What are common risk factors mentioned across different industries?"
     
     # Query input
@@ -132,7 +132,7 @@ def show_query_interface(rag: AdvancedRAGSystem):
     )
     
     # Advanced options
-    with st.expander("🔧 Advanced Query Options"):
+    with st.expander("Advanced Query Options"):
         col1, col2, col3 = st.columns(3)
         
         with col1:
@@ -140,10 +140,10 @@ def show_query_interface(rag: AdvancedRAGSystem):
                 "Retrieval Strategy",
                 options=['hybrid', 'vector', 'multi_query', 'compression'],
                 format_func=lambda x: {
-                    'hybrid': '🔀 Hybrid (Vector + Keyword)',
-                    'vector': '🎯 Vector Similarity',
-                    'multi_query': '🔄 Multi-Query Expansion',
-                    'compression': '📦 Contextual Compression'
+                    'hybrid': 'Hybrid (Vector + Keyword)',
+                    'vector': 'Vector Similarity',
+                    'multi_query': 'Multi-Query Expansion',
+                    'compression': 'Contextual Compression'
                 }[x],
                 help="Choose how to retrieve relevant documents"
             )
@@ -211,13 +211,13 @@ def show_query_interface(rag: AdvancedRAGSystem):
     
     with col1:
         search_clicked = st.button(
-            "🔍 Search Knowledge Base",
+            "Search Knowledge Base",
             type="primary",
             use_container_width=True
         )
     
     with col2:
-        if st.button("🔄 Clear", use_container_width=True):
+        if st.button("Clear", use_container_width=True):
             st.session_state.rag_query = ''
             st.rerun()
     
@@ -238,7 +238,7 @@ def show_query_interface(rag: AdvancedRAGSystem):
             filter_dict['section'] = filter_section
         
         # Execute query
-        with st.spinner("🧠 Searching knowledge base..."):
+        with st.spinner("Searching knowledge base..."):
             result = rag.query(
                 question=query,
                 retrieval_strategy=retrieval_strategy,
@@ -248,19 +248,18 @@ def show_query_interface(rag: AdvancedRAGSystem):
             )
         
         if 'error' in result:
-            st.error(f"❌ Error: {result['error']}")
+            st.error(f"Error: {result['error']}")
         else:
 # Display answer
             st.markdown("---")
-            st.markdown("### 💡 Answer")
+            st.markdown("### Answer")
             
             # Format answer with proper HTML line breaks
             formatted_answer = result['answer'].replace('\n', '<br>')
             
             st.markdown(f"""
-            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                        padding: 2rem; border-radius: 15px; color: white;
-                        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            <div style="background: #5E1529; border: 1px solid #D4AF37;
+                        padding: 2rem; border-radius: 15px; color: #E8C36A;
                         line-height: 1.6;">
                 {formatted_answer}
             </div>
@@ -268,7 +267,7 @@ def show_query_interface(rag: AdvancedRAGSystem):
             
             # Add copyable text container
             st.markdown("---")
-            with st.expander("📋 Copy Answer Text", expanded=False):
+            with st.expander("Copy Answer Text", expanded=False):
                 st.text_area(
                     "Answer (copyable)",
                     value=result['answer'],
@@ -289,7 +288,7 @@ def show_query_interface(rag: AdvancedRAGSystem):
             
             # Sources
             st.markdown("---")
-            st.markdown("### 📚 Sources")
+            st.markdown("### Sources")
             
             for i, source in enumerate(result['sources'], 1):
                 with st.expander(
@@ -337,7 +336,7 @@ def show_query_interface(rag: AdvancedRAGSystem):
 def show_ingestion_interface(rag: AdvancedRAGSystem):
     """Data ingestion interface"""
     
-    st.subheader("📥 Bulk Data Ingestion")
+    st.subheader("Bulk Data Ingestion")
     
     # Ingestion type selector
     ingest_type = st.selectbox(
@@ -355,7 +354,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
     # ========================================================================
     
     if ingest_type == "SEC Filings (Automatic)":
-        st.markdown("### 📑 Ingest SEC Filings")
+        st.markdown("### Ingest SEC Filings")
         
         st.info("""
         **Automatic SEC EDGAR Integration**
@@ -379,7 +378,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
         ]
         
         if not companies_with_tickers:
-            st.warning("⚠️ No companies with ticker symbols found.")
+            st.warning("No companies with ticker symbols found.")
             st.info("Use the 'Discover Companies' feature to import public companies first.")
             return
         
@@ -438,13 +437,13 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
         # Estimate
         if selected_tickers:
             estimated_filings = len(selected_tickers) * len(filing_types) * count_per_type
-            st.info(f"📊 Estimated filings to process: **{estimated_filings}**")
+            st.info(f"Estimated filings to process: **{estimated_filings}**")
             
             estimated_time = estimated_filings * 0.5  # ~30 seconds per filing
-            st.info(f"⏱️ Estimated time: **{estimated_time/60:.1f} minutes**")
+            st.info(f"Estimated time: **{estimated_time/60:.1f} minutes**")
         
         # Start ingestion
-        if st.button("🚀 Start SEC Ingestion", type="primary", disabled=not selected_tickers):
+        if st.button("Start SEC Ingestion", type="primary", disabled=not selected_tickers):
             # Create progress containers
             progress_bar = st.progress(0)
             status_text = st.empty()
@@ -468,7 +467,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                 
                 # Show results
                 progress_bar.progress(1.0)
-                status_text.success("✅ SEC filings ingestion complete!")
+                status_text.success("SEC filings ingestion complete!")
                 
                 # Display stats
                 col1, col2, col3, col4 = stats_container.columns(4)
@@ -484,14 +483,14 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                 
                 # Show errors if any
                 if stats['errors']:
-                    with st.expander("⚠️ Errors", expanded=False):
+                    with st.expander("Errors", expanded=False):
                         for error in stats['errors']:
                             st.error(f"{error['ticker']}: {error['error']}")
                 
                 st.balloons()
                 
             except Exception as e:
-                st.error(f"❌ Ingestion failed: {e}")
+                st.error(f"Ingestion failed: {e}")
                 import traceback
                 st.code(traceback.format_exc())
     
@@ -500,7 +499,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
     # ========================================================================
     
     elif ingest_type == "PDF Directory":
-        st.markdown("### 📁 Ingest PDFs from Directory")
+        st.markdown("### Ingest PDFs from Directory")
         
         st.info("""
         **Batch PDF Processing**
@@ -551,18 +550,18 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
             else:
                 pdf_files = list(dir_path.glob('*.pdf'))
             
-            st.success(f"✅ Found {len(pdf_files)} PDF files")
+            st.success(f"Found {len(pdf_files)} PDF files")
             
             if pdf_files and len(pdf_files) <= 10:
-                with st.expander("📄 Preview Files"):
+                with st.expander("Preview Files"):
                     for pdf in pdf_files:
                         st.write(f"• {pdf.name}")
         else:
-            st.error(f"❌ Directory not found: {directory_path}")
+            st.error(f"Directory not found: {directory_path}")
             pdf_files = []
         
         # Start ingestion
-        if st.button("📥 Ingest PDFs", type="primary", disabled=not pdf_files):
+        if st.button("Ingest PDFs", type="primary", disabled=not pdf_files):
             progress_bar = st.progress(0)
             status_text = st.empty()
             stats_container = st.empty()
@@ -582,7 +581,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                 )
                 
                 progress_bar.progress(1.0)
-                status_text.success("✅ PDF ingestion complete!")
+                status_text.success("PDF ingestion complete!")
                 
                 # Display stats
                 col1, col2, col3, col4 = stats_container.columns(4)
@@ -597,21 +596,21 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                     st.metric("Chunks Indexed", stats['chunks_indexed'])
                 
                 if stats['errors']:
-                    with st.expander("⚠️ Errors"):
+                    with st.expander("Errors"):
                         for error in stats['errors']:
                             st.error(f"{error['file']}: {error['error']}")
                 
                 st.balloons()
                 
             except Exception as e:
-                st.error(f"❌ Ingestion failed: {e}")
+                st.error(f"Ingestion failed: {e}")
     
     # ========================================================================
     # URL LIST INGESTION
     # ========================================================================
     
     elif ingest_type == "URL List":
-        st.markdown("### 🌐 Ingest from URLs")
+        st.markdown("### Ingest from URLs")
         
         st.info("""
         **Web Content Ingestion**
@@ -637,11 +636,11 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                 if url and url.startswith('http'):
                     urls.append({'url': url})
             
-            st.info(f"📊 {len(urls)} valid URLs found")
+            st.info(f"{len(urls)} valid URLs found")
         else:
             urls = []
         
-        if st.button("🌐 Ingest URLs", type="primary", disabled=not urls):
+        if st.button("Ingest URLs", type="primary", disabled=not urls):
             progress_bar = st.progress(0)
             status_text = st.empty()
             stats_container = st.empty()
@@ -659,7 +658,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                 )
                 
                 progress_bar.progress(1.0)
-                status_text.success("✅ URL ingestion complete!")
+                status_text.success("URL ingestion complete!")
                 
                 col1, col2, col3 = stats_container.columns(3)
                 
@@ -671,21 +670,21 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                     st.metric("Chunks Indexed", stats['chunks_indexed'])
                 
                 if stats['errors']:
-                    with st.expander("⚠️ Errors"):
+                    with st.expander("Errors"):
                         for error in stats['errors']:
                             st.error(f"{error['url']}: {error['error']}")
                 
                 st.balloons()
                 
             except Exception as e:
-                st.error(f"❌ Ingestion failed: {e}")
+                st.error(f"Ingestion failed: {e}")
     
     # ========================================================================
     # INDIVIDUAL PDF UPLOAD
     # ========================================================================
     
     elif ingest_type == "Individual PDF Upload":
-        st.markdown("### 📤 Upload Individual PDF")
+        st.markdown("### Upload Individual PDF")
         
         uploaded_file = st.file_uploader(
             "Choose a PDF file",
@@ -703,7 +702,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
             with open(temp_path, 'wb') as f:
                 f.write(uploaded_file.getbuffer())
             
-            st.success(f"✅ Uploaded: {uploaded_file.name}")
+            st.success(f"Uploaded: {uploaded_file.name}")
             
             # Metadata input
             col1, col2 = st.columns(2)
@@ -724,7 +723,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                     value=None
                 )
             
-            if st.button("📥 Process PDF", type="primary"):
+            if st.button("Process PDF", type="primary"):
                 with st.spinner("Processing PDF..."):
                     try:
                         # Process single PDF
@@ -736,7 +735,7 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                             )
                         )
                         
-                        st.success("✅ PDF processed successfully!")
+                        st.success("PDF processed successfully!")
                         
                         col1, col2 = st.columns(2)
                         with col1:
@@ -745,13 +744,13 @@ def show_ingestion_interface(rag: AdvancedRAGSystem):
                             st.metric("Chunks Indexed", stats['chunks_indexed'])
                         
                     except Exception as e:
-                        st.error(f"❌ Processing failed: {e}")
+                        st.error(f"Processing failed: {e}")
 
 
 def show_statistics_dashboard(rag: AdvancedRAGSystem):
     """Statistics and analytics dashboard"""
     
-    st.subheader("📊 Knowledge Base Statistics")
+    st.subheader("Knowledge Base Statistics")
     
     # Get statistics
     try:
@@ -786,7 +785,7 @@ def show_statistics_dashboard(rag: AdvancedRAGSystem):
         
         # Collection info
         st.markdown("---")
-        st.markdown("### 🗄️ Collection Information")
+        st.markdown("### Collection Information")
         
         col1, col2, col3 = st.columns(3)
         
@@ -807,7 +806,7 @@ def show_statistics_dashboard(rag: AdvancedRAGSystem):
         # Ingestion breakdown chart
         if any(stats['ingestion_stats'].values()):
             st.markdown("---")
-            st.markdown("### 📈 Ingestion Breakdown")
+            st.markdown("### Ingestion Breakdown")
             
             ingestion_data = {
                 'Source': ['SEC Filings', 'PDFs', 'URLs'],
@@ -831,7 +830,7 @@ def show_statistics_dashboard(rag: AdvancedRAGSystem):
         # Query history
         if 'query_history' in st.session_state and st.session_state.query_history:
             st.markdown("---")
-            st.markdown("### 📜 Recent Queries")
+            st.markdown("### Recent Queries")
             
             history_df = pd.DataFrame(st.session_state.query_history[-10:])
             history_df['timestamp'] = pd.to_datetime(history_df['timestamp']).dt.strftime('%Y-%m-%d %H:%M')
@@ -842,15 +841,15 @@ def show_statistics_dashboard(rag: AdvancedRAGSystem):
             )
     
     except Exception as e:
-        st.error(f"❌ Error loading statistics: {e}")
+        st.error(f"Error loading statistics: {e}")
 
 
 def show_advanced_search(rag: AdvancedRAGSystem):
     """Advanced search with similarity exploration"""
     
-    st.subheader("🔍 Advanced Search & Exploration")
+    st.subheader("Advanced Search & Exploration")
     
-    st.markdown("### 🔎 Find Similar Partnerships")
+    st.markdown("### Find Similar Partnerships")
     
     st.info("""
     Use RAG to find similar historical partnerships based on:
@@ -873,7 +872,7 @@ def show_advanced_search(rag: AdvancedRAGSystem):
     
     num_results = st.slider("Number of Results", 1, 10, 5)
     
-    if st.button("🔍 Find Similar Partnerships", disabled=not (company1_id and company2_id)):
+    if st.button("Find Similar Partnerships", disabled=not (company1_id and company2_id)):
         with st.spinner("Searching for similar partnerships..."):
             try:
                 results = rag.find_similar_partnerships(
@@ -883,7 +882,7 @@ def show_advanced_search(rag: AdvancedRAGSystem):
                 )
                 
                 if results:
-                    st.success(f"✅ Found {len(results)} similar partnerships")
+                    st.success(f"Found {len(results)} similar partnerships")
                     
                     for i, result in enumerate(results, 1):
                         with st.expander(f"Match {i} - Relevance: {result.get('score', 0):.3f}"):
@@ -902,9 +901,9 @@ def show_advanced_search(rag: AdvancedRAGSystem):
 def show_settings_panel(rag: AdvancedRAGSystem):
     """Settings and maintenance panel"""
     
-    st.subheader("⚙️ Settings & Maintenance")
+    st.subheader("Settings & Maintenance")
         # Vector Store Settings
-    st.markdown("### 🗄️ Vector Store Configuration")
+    st.markdown("### Vector Store Configuration")
     
     current_type = st.session_state.get('vector_store_type', 'chroma')
     
@@ -931,16 +930,16 @@ def show_settings_panel(rag: AdvancedRAGSystem):
             st.success(f"Switched to {new_type.upper()}. Reloading...")
             st.rerun()
     # Database maintenance
-    st.markdown("### 🗄️ Database Maintenance")
+    st.markdown("### Database Maintenance")
     
     col1, col2 = st.columns(2)
     
     with col1:
-        if st.button("🔄 Refresh Statistics"):
+        if st.button("Refresh Statistics"):
             st.rerun()
     
     with col2:
-        if st.button("💾 Export Knowledge Base"):
+        if st.button("Export Knowledge Base"):
             try:
                 output_file = Path(f"./data/exports/kb_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
                 output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -948,15 +947,15 @@ def show_settings_panel(rag: AdvancedRAGSystem):
                 with st.spinner("Exporting..."):
                     rag.export_knowledge_base(output_file)
                 
-                st.success(f"✅ Exported to: {output_file}")
+                st.success(f"Exported to: {output_file}")
             except Exception as e:
                 st.error(f"Export failed: {e}")
     
     # Dangerous operations
     st.markdown("---")
-    st.markdown("### ⚠️ Dangerous Operations")
+    st.markdown("### Dangerous Operations")
     
-    with st.expander("🗑️ Delete Documents", expanded=False):
+    with st.expander("Delete Documents", expanded=False):
         st.warning("**Warning:** This will permanently delete documents from the vector store.")
         
         delete_by = st.selectbox(

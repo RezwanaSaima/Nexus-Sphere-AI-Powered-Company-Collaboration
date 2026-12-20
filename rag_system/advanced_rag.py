@@ -78,15 +78,15 @@
 #             try:
 #                 from .sec_api_fetcher import SecApiFetcher
 #                 self.sec_fetcher = SecApiFetcher(api_key=sec_api_key)
-#                 logger.info("✅ Using sec-api.io for SEC filings")
+#                 logger.info("Using sec-api.io for SEC filings")
 #             except Exception as e:
 #                 logger.error(f"Failed to load sec-api.io: {e}")
-#                 logger.info("⚠️ Falling back to free EDGAR API")
+#                 logger.info("Falling back to free EDGAR API")
 #                 self.sec_fetcher = SECFilingsFetcher(
 #                     email=os.getenv('SEC_USER_EMAIL', 'user@example.com')
 #                 )
 #         else:
-#             logger.info("⚠️ No SEC_API_KEY found - using free EDGAR API")
+#             logger.info("No SEC_API_KEY found - using free EDGAR API")
 #             self.sec_fetcher = SECFilingsFetcher(
 #                 email=os.getenv('SEC_USER_EMAIL', 'user@example.com')
 #             )
@@ -128,7 +128,7 @@
 #                     google_api_key=gemini_key,
 #                     temperature=0.2
 #                 )
-#                 logger.info("✅ Gemini LLM initialized")
+#                 logger.info("Gemini LLM initialized")
 #             except Exception as e:
 #                 logger.warning(f"Could not initialize Gemini LLM: {e}")
 #                 self.llm = None
@@ -145,7 +145,7 @@
 #             'last_ingestion': None
 #         }
         
-#         logger.info("✅ Advanced RAG System initialized")
+#         logger.info("Advanced RAG System initialized")
 #         logger.info(f"   Vector Store: {vector_store_type}")
 #         logger.info(f"   SEC Fetcher: {'sec-api.io' if sec_api_key else 'Free EDGAR'}")
 #         logger.info(f"   LLM: {'Gemini' if self.llm else 'None'}")
@@ -902,14 +902,14 @@ class AdvancedRAGSystem:
             try:
                 from .sec_api_fetcher import SecApiFetcher
                 self.sec_fetcher = SecApiFetcher(api_key=sec_api_key)
-                logger.info("✅ Using sec-api.io for SEC filings")
+                logger.info("Using sec-api.io for SEC filings")
             except Exception as e:
                 logger.error(f"Failed to load sec-api.io: {e}")
-                logger.info("⚠️ Falling back to free EDGAR API")
+                logger.info("Falling back to free EDGAR API")
                 user_email = HARDCODED_SEC_USER_EMAIL if HARDCODED_SEC_USER_EMAIL != "your_email@example.com" else os.getenv('SEC_USER_EMAIL', 'user@example.com')
                 self.sec_fetcher = SECFilingsFetcher(email=user_email)
         else:
-            logger.info("⚠️ No SEC_API_KEY found - using free EDGAR API")
+            logger.info("No SEC_API_KEY found - using free EDGAR API")
             user_email = HARDCODED_SEC_USER_EMAIL if HARDCODED_SEC_USER_EMAIL != "your_email@example.com" else os.getenv('SEC_USER_EMAIL', 'user@example.com')
             self.sec_fetcher = SECFilingsFetcher(email=user_email)
                     
@@ -951,7 +951,7 @@ class AdvancedRAGSystem:
                     google_api_key=gemini_key,
                     temperature=0.2
                 )
-                logger.info("✅ Gemini LLM initialized")
+                logger.info("Gemini LLM initialized")
             except Exception as e:
                 logger.warning(f"Could not initialize Gemini LLM: {e}")
                 self.llm = None
@@ -968,7 +968,7 @@ class AdvancedRAGSystem:
             'last_ingestion': None
         }
         
-        logger.info("✅ Advanced RAG System initialized")
+        logger.info("Advanced RAG System initialized")
         logger.info(f"   Vector Store: {vector_store_type}")
         logger.info(f"   SEC Fetcher: {'sec-api.io' if sec_api_key else 'Free EDGAR'}")
         logger.info(f"   LLM: {'Gemini' if self.llm else 'None'}")

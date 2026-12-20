@@ -19,19 +19,19 @@ failed_imports = []
 for module_name, description in imports_to_test:
     try:
         __import__(module_name)
-        print(f"✅ {description}: OK")
+        print(f"{description}: OK")
     except ImportError as e:
-        print(f"❌ {description}: FAILED - {e}")
+        print(f"{description}: FAILED - {e}")
         failed_imports.append((module_name, str(e)))
 
 print("\n" + "="*60)
 
 if failed_imports:
-    print("⚠️ Failed Imports:")
+    print("Failed Imports:")
     for module, error in failed_imports:
         print(f"\n{module}:")
         print(f"  {error}")
 else:
-    print("✅ All imports successful!")
+    print("All imports successful!")
 
 print("="*60)

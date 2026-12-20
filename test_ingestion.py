@@ -97,7 +97,7 @@ def fetch_company_filings(ticker, cik, filing_types=['10-K'], max_results=1):
         return filings
     
     except Exception as e:
-        print(f"❌ Error fetching {ticker}: {e}")
+        print(f"Error fetching {ticker}: {e}")
         return []
 
 def download_filing(filing, cache_dir):
@@ -109,7 +109,7 @@ def download_filing(filing, cache_dir):
     cache_path = cache_dir / filename
     
     if cache_path.exists():
-        print(f"   ✅ Using cached: {filename}")
+        print(f"   Using cached: {filename}")
         return cache_path
     
     try:
@@ -121,11 +121,11 @@ def download_filing(filing, cache_dir):
         with open(cache_path, 'w', encoding='utf-8') as f:
             f.write(response.text)
         
-        print(f"   ✅ Downloaded: {filename} ({len(response.text)} bytes)")
+        print(f"   Downloaded: {filename} ({len(response.text)} bytes)")
         return cache_path
         
     except Exception as e:
-        print(f"   ❌ Download failed: {e}")
+        print(f"   Download failed: {e}")
         return None
 
 def extract_sections_from_html(file_path):
@@ -184,11 +184,11 @@ def extract_sections_from_html(file_path):
         if not sections:
             sections['Full Document'] = text
         
-        print(f"   ✅ Extracted {len(sections)} section(s)")
+        print(f"   Extracted {len(sections)} section(s)")
         return sections
         
     except Exception as e:
-        print(f"   ❌ Extraction failed: {e}")
+        print(f"   Extraction failed: {e}")
         return {}
 
 async def ingest_sec_filings():
@@ -205,7 +205,7 @@ async def ingest_sec_filings():
     FILING_TYPES = ['10-K']
     COUNT_PER_TYPE = 1
     
-    print(f"\n📋 Configuration:")
+    print(f"\nConfiguration:")
     print(f"   Tickers: {', '.join(TICKERS)}")
     print(f"   Filing Types: {', '.join(FILING_TYPES)}")
     print(f"   API: FREE SEC EDGAR (no API key needed!)")
@@ -215,7 +215,7 @@ async def ingest_sec_filings():
     cache_dir.mkdir(parents=True, exist_ok=True)
     
     # Initialize components
-    print("\n🔄 Initializing components...")
+    print("\nInitializing components...")
     
     cik_mapping = get_company_cik_mapping()
     doc_processor = AdvancedDocumentProcessor()
@@ -226,7 +226,7 @@ async def ingest_sec_filings():
         persist_directory="./chroma_db"
     )
     
-    print("✅ Components initialized")
+    print("Components initialized")
     
     # Statistics
     stats = {
@@ -244,7 +244,7 @@ async def ingest_sec_filings():
         print('='*60)
         
         if ticker not in cik_mapping:
-            print(f"   ⚠️ No CIK mapping for {ticker}")
+            print(f"   No CIK mapping for {ticker}")
             continue
         
         cik = cik_mapping[ticker]
@@ -255,11 +255,11 @@ async def ingest_sec_filings():
             filings = fetch_company_filings(ticker, cik, FILING_TYPES, COUNT_PER_TYPE)
             
             if not filings:
-                print(f"   ⚠️ No filings found")
+                print(f"   No filings found")
                 stats['errors'].append({'ticker': ticker, 'error': 'No filings found'})
                 continue
             
-            print(f"   ✅ Found {len(filings)} filing(s)")
+            print(f"   Found {len(filings)} filing(s)")
             
             # Process each filing
             for filing_idx, filing in enumerate(filings, 1):
@@ -268,7 +268,7 @@ async def ingest_sec_filings():
                 print(f"   Date: {filing['filing_date']}")
                 
                 # Download
-                print(f"   📥 Downloading...")
+                print(f"   Downloading...")
                 file_path = download_filing(filing, cache_dir)
                 
                 if not file_path:
@@ -277,11 +277,11 @@ async def ingest_sec_filings():
                 stats['filings_downloaded'] += 1
                 
                 # Extract sections
-                print(f"   📄 Extracting sections...")
+                print(f"   Extracting sections...")
                 sections = extract_sections_from_html(file_path)
                 
                 if not sections:
-                    print(f"   ⚠️ No content extracted")
+                    print(f"   No content extracted")
                     continue
                 
                 # Create documents
@@ -309,61 +309,61 @@ async def ingest_sec_filings():
                     documents.append(doc)
                 
                 stats['documents_created'] += len(documents)
-                print(f"   ✅ Created {len(documents)} document(s)")
+                print(f"   Created {len(documents)} document(s)")
                 
                 # Chunk
-                print(f"   ✂️ Chunking...")
+                print(f"   Chunking...")
                 chunked_docs = doc_processor.chunk_documents(documents, strategy='semantic')
-                print(f"   ✅ Created {len(chunked_docs)} chunk(s)")
+                print(f"   Created {len(chunked_docs)} chunk(s)")
                 
                 # Filter
                 filtered_docs = doc_filter.filter_by_length(chunked_docs, min_length=100)
-                print(f"   🔍 Filtered to {len(filtered_docs)} chunks")
+                print(f"   Filtered to {len(filtered_docs)} chunks")
                 
                 # Add to ChromaDB
-                print(f"   💾 Adding to ChromaDB...")
+                print(f"   Adding to ChromaDB...")
                 added = await vector_store.add_documents_batch(filtered_docs)
                 stats['chunks_indexed'] += added
                 
-                print(f"   ✅ Indexed {added} chunks")
+                print(f"   Indexed {added} chunks")
             
             stats['tickers_processed'] += 1
-            print(f"\n✅ {ticker} complete!")
+            print(f"\n{ticker} complete!")
             
         except Exception as e:
-            print(f"\n❌ Error processing {ticker}: {e}")
+            print(f"\nError processing {ticker}: {e}")
             import traceback
             traceback.print_exc()
             stats['errors'].append({'ticker': ticker, 'error': str(e)})
     
     # Summary
     print("\n" + "="*60)
-    print("📊 INGESTION COMPLETE")
+    print("INGESTION COMPLETE")
     print("="*60)
-    print(f"\n✅ Tickers Processed: {stats['tickers_processed']}/{len(TICKERS)}")
-    print(f"✅ Filings Downloaded: {stats['filings_downloaded']}")
-    print(f"✅ Documents Created: {stats['documents_created']}")
-    print(f"✅ Chunks Indexed: {stats['chunks_indexed']}")
+    print(f"\nTickers Processed: {stats['tickers_processed']}/{len(TICKERS)}")
+    print(f"Filings Downloaded: {stats['filings_downloaded']}")
+    print(f"Documents Created: {stats['documents_created']}")
+    print(f"Chunks Indexed: {stats['chunks_indexed']}")
     
     if stats['errors']:
-        print(f"\n⚠️ Errors: {len(stats['errors'])}")
+        print(f"\nErrors: {len(stats['errors'])}")
         for error in stats['errors']:
             print(f"   - {error['ticker']}: {error['error']}")
     
     # Verify
     info = vector_store.get_collection_info()
-    print(f"\n✅ Total documents in ChromaDB: {info['points_count']}")
+    print(f"\nTotal documents in ChromaDB: {info['points_count']}")
     
     # Test search
     if info['points_count'] > 0:
-        print(f"\n🔎 Testing search...")
+        print(f"\nTesting search...")
         results = vector_store.search("What does Apple do?", limit=3)
         
         if results:
-            print(f"   ✅ Search works! Found {len(results)} results")
+            print(f"   Search works! Found {len(results)} results")
             print(f"   Top result: {results[0]['text'][:100]}...")
     
-    print("\n🎉 Done! Open Streamlit: streamlit run main.py")
+    print("\nDone! Open Streamlit: streamlit run main.py")
 
 if __name__ == "__main__":
     asyncio.run(ingest_sec_filings())

@@ -64,7 +64,7 @@ class ChromaVectorStore:
             persist_directory=str(self.persist_directory)
         )
         
-        logger.info(f"✅ Initialized ChromaDB at {self.persist_directory}")
+        logger.info(f"Initialized ChromaDB at {self.persist_directory}")
     
     async def add_documents_batch(
         self,
@@ -123,7 +123,7 @@ class ChromaVectorStore:
         # Persist changes
         await asyncio.to_thread(self.vectorstore.persist)
         
-        logger.info(f"✅ Successfully added {total_added} documents")
+        logger.info(f"Successfully added {total_added} documents")
         
         return total_added
     
@@ -327,7 +327,7 @@ class FAISSVectorStore:
         # Try to load existing index
         self.vectorstore = self._load_or_create_index()
         
-        logger.info(f"✅ Initialized FAISS at {self.index_path}")
+        logger.info(f"Initialized FAISS at {self.index_path}")
     
     def _load_or_create_index(self):
         """Load existing FAISS index or create new one"""
@@ -396,7 +396,7 @@ class FAISSVectorStore:
         # Save index to disk
         await self._save_index()
         
-        logger.info(f"✅ Successfully added {total_added} documents")
+        logger.info(f"Successfully added {total_added} documents")
         
         return total_added
     
